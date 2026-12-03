@@ -151,7 +151,7 @@ class Receiver(DefaultHierarchy):
         adc_block.NyquistZone = 1
         adc_block.MixerSettings = {
             'CoarseMixFreq':  xrfdc.COARSE_MIX_BYPASS,
-            'EventSource':    xrfdc.EVNT_SRC_TILE,
+            'EventSource':    xrfdc.EVNT_SRC_IMMEDIATE,
             'FineMixerScale': xrfdc.MIXER_SCALE_1P0,
             'Freq':           -614.4,
             'MixerMode':      xrfdc.MIXER_MODE_R2C,
@@ -252,14 +252,14 @@ class AdcChannel(DefaultHierarchy):
         """Returns a numpy array with inspected data of length packetsize.
         """
         packetsize = operator.index(packetsize)
-        if packetsize > 32768 or packetsize < 16:
+        if packetsize > 16384 or packetsize < 8:
             raise ValueError(
-                'Packet size incorrect, should be in range 16 to 32768.')
-        transfersize = (packetsize + 7) // 8
+                'Packet size incorrect, should be in range 8 to 16384.')
+        transfersize = (packetsize + 3) // 4
         self._pgen.packetsize = transfersize
-        with allocate(shape=(transfersize*8,), dtype=np.int16,
+        with allocate(shape=(transfersize*4,), dtype=np.int16,
                       target=self.device) as buffer_re, \
-             allocate(shape=(transfersize*8,), dtype=np.int16,
+             allocate(shape=(transfersize*4,), dtype=np.int16,
                       target=self.device) as buffer_im:
             try:
                 for dma in (self._dma_real, self._dma_imag):

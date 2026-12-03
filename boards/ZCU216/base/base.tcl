@@ -151,7 +151,6 @@ xilinx.com:ip:xxv_ethernet:5.0\
 xilinx.com:ip:usp_rf_data_converter:2.6\
 xilinx.com:ip:axis_clock_converter:1.1\
 xilinx.com:ip:axis_broadcaster:1.1\
-xilinx.com:ip:axis_dwidth_converter:1.1\
 xilinx.com:ip:packet_generator:1.0\
 xilinx.com:ip:amplitude_controller:1.0\
 "
@@ -534,7 +533,7 @@ proc create_hier_cell_channel_30 { parentCell nameHier } {
 
   # Create instance: packet_generator, and set properties
   set packet_generator [ create_bd_cell -type ip -vlnv xilinx.com:ip:packet_generator:1.0 packet_generator ]
-  set_property CONFIG.C_S_AXIS_DATA_WIDTH {128} $packet_generator
+  set_property CONFIG.C_S_AXIS_DATA_WIDTH {64} $packet_generator
 
 
   # Create interface connections
@@ -674,7 +673,7 @@ proc create_hier_cell_channel_20 { parentCell nameHier } {
 
   # Create instance: packet_generator, and set properties
   set packet_generator [ create_bd_cell -type ip -vlnv xilinx.com:ip:packet_generator:1.0 packet_generator ]
-  set_property CONFIG.C_S_AXIS_DATA_WIDTH {128} $packet_generator
+  set_property CONFIG.C_S_AXIS_DATA_WIDTH {64} $packet_generator
 
 
   # Create interface connections
@@ -814,7 +813,7 @@ proc create_hier_cell_channel_10 { parentCell nameHier } {
 
   # Create instance: packet_generator, and set properties
   set packet_generator [ create_bd_cell -type ip -vlnv xilinx.com:ip:packet_generator:1.0 packet_generator ]
-  set_property CONFIG.C_S_AXIS_DATA_WIDTH {128} $packet_generator
+  set_property CONFIG.C_S_AXIS_DATA_WIDTH {64} $packet_generator
 
 
   # Create interface connections
@@ -957,7 +956,7 @@ proc create_hier_cell_channel_00 { parentCell nameHier } {
 
   # Create instance: packet_generator, and set properties
   set packet_generator [ create_bd_cell -type ip -vlnv xilinx.com:ip:packet_generator:1.0 packet_generator ]
-  set_property CONFIG.C_S_AXIS_DATA_WIDTH {128} $packet_generator
+  set_property CONFIG.C_S_AXIS_DATA_WIDTH {64} $packet_generator
 
 
   # Create interface connections
@@ -1557,12 +1556,7 @@ proc create_hier_cell_radio { parentCell nameHier } {
       CONFIG.M01_TDATA_REMAP {tdata[127:112],tdata[95:80],tdata[63:48],tdata[31:16]}] $split
     connect_bd_intf_net [get_bd_intf_pins rfdc/m${tile}0_axis] [get_bd_intf_pins iq_split_$tile/S_AXIS]
     foreach {component output} {RE M00 IM M01} {
-      set pack [create_bd_cell -type ip -vlnv xilinx.com:ip:axis_dwidth_converter:1.1 iq_pack_${tile}_$component]
-      set_property -dict [list CONFIG.S_TDATA_NUM_BYTES {8} CONFIG.M_TDATA_NUM_BYTES {16}] $pack
-      connect_bd_intf_net [get_bd_intf_pins iq_split_$tile/${output}_AXIS] [get_bd_intf_pins $pack/S_AXIS]
-      connect_bd_intf_net [get_bd_intf_pins $pack/M_AXIS] [get_bd_intf_pins receiver/S_AXIS_ADC_${tile}0_$component]
-      connect_bd_net [get_bd_pins rfdc/clk_adc$tile] [get_bd_pins $pack/aclk]
-      connect_bd_net [get_bd_pins receiver/aresetn_adc$tile] [get_bd_pins $pack/aresetn]
+      connect_bd_intf_net [get_bd_intf_pins iq_split_$tile/${output}_AXIS] [get_bd_intf_pins receiver/S_AXIS_ADC_${tile}0_$component]
     }
     connect_bd_net [get_bd_pins rfdc/clk_adc$tile] [get_bd_pins iq_split_$tile/aclk]
     connect_bd_net [get_bd_pins receiver/aresetn_adc$tile] [get_bd_pins iq_split_$tile/aresetn]
