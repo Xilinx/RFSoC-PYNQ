@@ -1,4 +1,5 @@
 # Copyright (C) 2022 Xilinx, Inc
+# Copyright (C) 2022-2026 Advanced Micro Devices, Inc.
 # SPDX-License-Identifier: BSD-3-Clause
 
 overlay_name := base
@@ -11,7 +12,7 @@ all: board_files block_design bitstream check_timing
 
 board_files:
 	wget "https://www.realdigital.org/downloads/9d2af32116d5420d25da904f6a06bb1f.zip" -O bf.zip && \
-	unzip bf.zip -d board_files && rm bf.zip
+	unzip -o bf.zip -d board_files && rm bf.zip
 
 block_design:
 	vivado -mode batch -source $(overlay_name).tcl -notrace
