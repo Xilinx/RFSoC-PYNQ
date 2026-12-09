@@ -67,7 +67,6 @@ class Transmitter(DefaultHierarchy):
 
     def _setup_dac(self, dac_tile, dac_block):
         """Configure a 2457.6 MSPS DAC with a +614.4 MHz fine mixer."""
-        dac_tile.DynamicPLLConfig(1, 491.52, 2457.6)
         dac_block.NyquistZone = 1
         dac_block.MixerSettings = {
             'CoarseMixFreq':  xrfdc.COARSE_MIX_BYPASS,
@@ -147,7 +146,6 @@ class Receiver(DefaultHierarchy):
 
     def _setup_adc(self, adc_tile, adc_block):
         """Configure a 2457.6 MSPS ADC with a -614.4 MHz fine mixer."""
-        adc_tile.DynamicPLLConfig(1, 491.52, 2457.6)
         adc_block.NyquistZone = 1
         adc_block.MixerSettings = {
             'CoarseMixFreq':  xrfdc.COARSE_MIX_BYPASS,
