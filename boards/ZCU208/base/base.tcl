@@ -59,6 +59,7 @@ if { $list_projs eq "" } {
 set_property ip_repo_paths ../../ip [current_project]
 update_ip_catalog
 
+
 # CHANGE DESIGN NAME HERE
 variable design_name
 set design_name base
@@ -236,8 +237,10 @@ proc create_hier_cell_channel_30_1 { parentCell nameHier } {
   connect_bd_intf_net -intf_net amplitude_controller_M_AXIS [get_bd_intf_pins M_AXIS] [get_bd_intf_pins amplitude_controller/M_AXIS]
 
   # Create port connections
-  connect_bd_net -net aclk_1 [get_bd_pins aclk] [get_bd_pins amplitude_controller/aclk]
-  connect_bd_net -net aresetn_1 [get_bd_pins aresetn] [get_bd_pins amplitude_controller/aresetn]
+  connect_bd_net -net aclk_1  [get_bd_pins aclk] \
+  [get_bd_pins amplitude_controller/aclk]
+  connect_bd_net -net aresetn_1  [get_bd_pins aresetn] \
+  [get_bd_pins amplitude_controller/aresetn]
 
   # Restore current instance
   current_bd_instance $oldCurInst
@@ -297,8 +300,10 @@ proc create_hier_cell_channel_20_1 { parentCell nameHier } {
   connect_bd_intf_net -intf_net amplitude_controller_M_AXIS [get_bd_intf_pins M_AXIS] [get_bd_intf_pins amplitude_controller/M_AXIS]
 
   # Create port connections
-  connect_bd_net -net aclk_1 [get_bd_pins aclk] [get_bd_pins amplitude_controller/aclk]
-  connect_bd_net -net aresetn_1 [get_bd_pins aresetn] [get_bd_pins amplitude_controller/aresetn]
+  connect_bd_net -net aclk_1  [get_bd_pins aclk] \
+  [get_bd_pins amplitude_controller/aclk]
+  connect_bd_net -net aresetn_1  [get_bd_pins aresetn] \
+  [get_bd_pins amplitude_controller/aresetn]
 
   # Restore current instance
   current_bd_instance $oldCurInst
@@ -358,8 +363,10 @@ proc create_hier_cell_channel_10_1 { parentCell nameHier } {
   connect_bd_intf_net -intf_net amplitude_controller_M_AXIS [get_bd_intf_pins M_AXIS] [get_bd_intf_pins amplitude_controller/M_AXIS]
 
   # Create port connections
-  connect_bd_net -net aclk_1 [get_bd_pins aclk] [get_bd_pins amplitude_controller/aclk]
-  connect_bd_net -net aresetn_1 [get_bd_pins aresetn] [get_bd_pins amplitude_controller/aresetn]
+  connect_bd_net -net aclk_1  [get_bd_pins aclk] \
+  [get_bd_pins amplitude_controller/aclk]
+  connect_bd_net -net aresetn_1  [get_bd_pins aresetn] \
+  [get_bd_pins amplitude_controller/aresetn]
 
   # Restore current instance
   current_bd_instance $oldCurInst
@@ -419,8 +426,10 @@ proc create_hier_cell_channel_00_1 { parentCell nameHier } {
   connect_bd_intf_net -intf_net amplitude_controller_M_AXIS [get_bd_intf_pins M_AXIS] [get_bd_intf_pins amplitude_controller/M_AXIS]
 
   # Create port connections
-  connect_bd_net -net aclk_1 [get_bd_pins aclk] [get_bd_pins amplitude_controller/aclk]
-  connect_bd_net -net aresetn_1 [get_bd_pins aresetn] [get_bd_pins amplitude_controller/aresetn]
+  connect_bd_net -net aclk_1  [get_bd_pins aclk] \
+  [get_bd_pins amplitude_controller/aclk]
+  connect_bd_net -net aresetn_1  [get_bd_pins aresetn] \
+  [get_bd_pins amplitude_controller/aresetn]
 
   # Restore current instance
   current_bd_instance $oldCurInst
@@ -552,15 +561,52 @@ proc create_hier_cell_channel_30 { parentCell nameHier } {
   connect_bd_intf_net -intf_net packet_generator_0_M_AXIS_RE [get_bd_intf_pins axis_clock_converter_re/S_AXIS] [get_bd_intf_pins packet_generator/M_AXIS_RE]
 
   # Create port connections
-  connect_bd_net -net axi_dma_imag_s2mm_introut [get_bd_pins axi_dma_imag/s2mm_introut] [get_bd_pins concat_irq/In1]
-  connect_bd_net -net axi_dma_real_s2mm_introut [get_bd_pins axi_dma_real/s2mm_introut] [get_bd_pins concat_irq/In0]
-  connect_bd_net -net concat_irq_dout [get_bd_pins concat_irq/dout] [get_bd_pins irq]
-  connect_bd_net -net proc_sys_reset_1_peripheral_aresetn [get_bd_pins m_axis_aresetn] [get_bd_pins axi_dma_imag/axi_resetn] [get_bd_pins axi_dma_real/axi_resetn] [get_bd_pins axi_interconnect_hpm/M00_ARESETN] [get_bd_pins axi_interconnect_hpm/M01_ARESETN] [get_bd_pins axi_interconnect_hps/ARESETN] [get_bd_pins axi_interconnect_hps/S00_ARESETN] [get_bd_pins axi_interconnect_hps/M00_ARESETN] [get_bd_pins axi_interconnect_hps/S01_ARESETN] [get_bd_pins axis_clock_converter_im/m_axis_aresetn] [get_bd_pins axis_clock_converter_re/m_axis_aresetn]
-  connect_bd_net -net proc_sys_reset_adc0_peripheral_aresetn [get_bd_pins s_axis_aresetn] [get_bd_pins packet_generator/aresetn] [get_bd_pins axi_interconnect_hpm/M02_ARESETN] [get_bd_pins axis_clock_converter_im/s_axis_aresetn] [get_bd_pins axis_clock_converter_re/s_axis_aresetn]
-  connect_bd_net -net rfdc_clk_adc0 [get_bd_pins s_axis_aclk] [get_bd_pins packet_generator/aclk] [get_bd_pins axi_interconnect_hpm/M02_ACLK] [get_bd_pins axis_clock_converter_im/s_axis_aclk] [get_bd_pins axis_clock_converter_re/s_axis_aclk]
-  connect_bd_net -net rst_ps8_0_99M_peripheral_aresetn [get_bd_pins s_axi_aresetn] [get_bd_pins axi_interconnect_hpm/ARESETN] [get_bd_pins axi_interconnect_hpm/S00_ARESETN]
-  connect_bd_net -net zynq_ultra_ps_e_0_pl_clk0 [get_bd_pins s_axi_aclk] [get_bd_pins axi_interconnect_hpm/ACLK] [get_bd_pins axi_interconnect_hpm/S00_ACLK]
-  connect_bd_net -net zynq_ultra_ps_e_0_pl_clk1 [get_bd_pins m_axis_aclk] [get_bd_pins axi_dma_imag/s_axi_lite_aclk] [get_bd_pins axi_dma_imag/m_axi_s2mm_aclk] [get_bd_pins axi_dma_real/s_axi_lite_aclk] [get_bd_pins axi_dma_real/m_axi_s2mm_aclk] [get_bd_pins axi_interconnect_hpm/M00_ACLK] [get_bd_pins axi_interconnect_hpm/M01_ACLK] [get_bd_pins axi_interconnect_hps/ACLK] [get_bd_pins axi_interconnect_hps/S00_ACLK] [get_bd_pins axi_interconnect_hps/M00_ACLK] [get_bd_pins axi_interconnect_hps/S01_ACLK] [get_bd_pins axis_clock_converter_im/m_axis_aclk] [get_bd_pins axis_clock_converter_re/m_axis_aclk]
+  connect_bd_net -net axi_dma_imag_s2mm_introut  [get_bd_pins axi_dma_imag/s2mm_introut] \
+  [get_bd_pins concat_irq/In1]
+  connect_bd_net -net axi_dma_real_s2mm_introut  [get_bd_pins axi_dma_real/s2mm_introut] \
+  [get_bd_pins concat_irq/In0]
+  connect_bd_net -net concat_irq_dout  [get_bd_pins concat_irq/dout] \
+  [get_bd_pins irq]
+  connect_bd_net -net proc_sys_reset_1_peripheral_aresetn  [get_bd_pins m_axis_aresetn] \
+  [get_bd_pins axi_dma_imag/axi_resetn] \
+  [get_bd_pins axi_dma_real/axi_resetn] \
+  [get_bd_pins axi_interconnect_hpm/M00_ARESETN] \
+  [get_bd_pins axi_interconnect_hpm/M01_ARESETN] \
+  [get_bd_pins axi_interconnect_hps/ARESETN] \
+  [get_bd_pins axi_interconnect_hps/S00_ARESETN] \
+  [get_bd_pins axi_interconnect_hps/M00_ARESETN] \
+  [get_bd_pins axi_interconnect_hps/S01_ARESETN] \
+  [get_bd_pins axis_clock_converter_im/m_axis_aresetn] \
+  [get_bd_pins axis_clock_converter_re/m_axis_aresetn]
+  connect_bd_net -net proc_sys_reset_adc0_peripheral_aresetn  [get_bd_pins s_axis_aresetn] \
+  [get_bd_pins packet_generator/aresetn] \
+  [get_bd_pins axi_interconnect_hpm/M02_ARESETN] \
+  [get_bd_pins axis_clock_converter_im/s_axis_aresetn] \
+  [get_bd_pins axis_clock_converter_re/s_axis_aresetn]
+  connect_bd_net -net rfdc_clk_adc0  [get_bd_pins s_axis_aclk] \
+  [get_bd_pins packet_generator/aclk] \
+  [get_bd_pins axi_interconnect_hpm/M02_ACLK] \
+  [get_bd_pins axis_clock_converter_im/s_axis_aclk] \
+  [get_bd_pins axis_clock_converter_re/s_axis_aclk]
+  connect_bd_net -net rst_ps8_0_99M_peripheral_aresetn  [get_bd_pins s_axi_aresetn] \
+  [get_bd_pins axi_interconnect_hpm/ARESETN] \
+  [get_bd_pins axi_interconnect_hpm/S00_ARESETN]
+  connect_bd_net -net zynq_ultra_ps_e_0_pl_clk0  [get_bd_pins s_axi_aclk] \
+  [get_bd_pins axi_interconnect_hpm/ACLK] \
+  [get_bd_pins axi_interconnect_hpm/S00_ACLK]
+  connect_bd_net -net zynq_ultra_ps_e_0_pl_clk1  [get_bd_pins m_axis_aclk] \
+  [get_bd_pins axi_dma_imag/s_axi_lite_aclk] \
+  [get_bd_pins axi_dma_imag/m_axi_s2mm_aclk] \
+  [get_bd_pins axi_dma_real/s_axi_lite_aclk] \
+  [get_bd_pins axi_dma_real/m_axi_s2mm_aclk] \
+  [get_bd_pins axi_interconnect_hpm/M00_ACLK] \
+  [get_bd_pins axi_interconnect_hpm/M01_ACLK] \
+  [get_bd_pins axi_interconnect_hps/ACLK] \
+  [get_bd_pins axi_interconnect_hps/S00_ACLK] \
+  [get_bd_pins axi_interconnect_hps/M00_ACLK] \
+  [get_bd_pins axi_interconnect_hps/S01_ACLK] \
+  [get_bd_pins axis_clock_converter_im/m_axis_aclk] \
+  [get_bd_pins axis_clock_converter_re/m_axis_aclk]
 
   # Restore current instance
   current_bd_instance $oldCurInst
@@ -692,15 +738,52 @@ proc create_hier_cell_channel_20 { parentCell nameHier } {
   connect_bd_intf_net -intf_net packet_generator_0_M_AXIS_RE [get_bd_intf_pins axis_clock_converter_re/S_AXIS] [get_bd_intf_pins packet_generator/M_AXIS_RE]
 
   # Create port connections
-  connect_bd_net -net axi_dma_imag_s2mm_introut [get_bd_pins axi_dma_imag/s2mm_introut] [get_bd_pins concat_irq/In1]
-  connect_bd_net -net axi_dma_real_s2mm_introut [get_bd_pins axi_dma_real/s2mm_introut] [get_bd_pins concat_irq/In0]
-  connect_bd_net -net concat_irq_dout [get_bd_pins concat_irq/dout] [get_bd_pins irq]
-  connect_bd_net -net proc_sys_reset_1_peripheral_aresetn [get_bd_pins m_axis_aresetn] [get_bd_pins axi_dma_imag/axi_resetn] [get_bd_pins axi_dma_real/axi_resetn] [get_bd_pins axi_interconnect_hpm/M00_ARESETN] [get_bd_pins axi_interconnect_hpm/M01_ARESETN] [get_bd_pins axi_interconnect_hps/ARESETN] [get_bd_pins axi_interconnect_hps/S00_ARESETN] [get_bd_pins axi_interconnect_hps/M00_ARESETN] [get_bd_pins axi_interconnect_hps/S01_ARESETN] [get_bd_pins axis_clock_converter_im/m_axis_aresetn] [get_bd_pins axis_clock_converter_re/m_axis_aresetn]
-  connect_bd_net -net proc_sys_reset_adc0_peripheral_aresetn [get_bd_pins s_axis_aresetn] [get_bd_pins packet_generator/aresetn] [get_bd_pins axi_interconnect_hpm/M02_ARESETN] [get_bd_pins axis_clock_converter_im/s_axis_aresetn] [get_bd_pins axis_clock_converter_re/s_axis_aresetn]
-  connect_bd_net -net rfdc_clk_adc0 [get_bd_pins s_axis_aclk] [get_bd_pins packet_generator/aclk] [get_bd_pins axi_interconnect_hpm/M02_ACLK] [get_bd_pins axis_clock_converter_im/s_axis_aclk] [get_bd_pins axis_clock_converter_re/s_axis_aclk]
-  connect_bd_net -net rst_ps8_0_99M_peripheral_aresetn [get_bd_pins s_axi_aresetn] [get_bd_pins axi_interconnect_hpm/ARESETN] [get_bd_pins axi_interconnect_hpm/S00_ARESETN]
-  connect_bd_net -net zynq_ultra_ps_e_0_pl_clk0 [get_bd_pins s_axi_aclk] [get_bd_pins axi_interconnect_hpm/ACLK] [get_bd_pins axi_interconnect_hpm/S00_ACLK]
-  connect_bd_net -net zynq_ultra_ps_e_0_pl_clk1 [get_bd_pins m_axis_aclk] [get_bd_pins axi_dma_imag/s_axi_lite_aclk] [get_bd_pins axi_dma_imag/m_axi_s2mm_aclk] [get_bd_pins axi_dma_real/s_axi_lite_aclk] [get_bd_pins axi_dma_real/m_axi_s2mm_aclk] [get_bd_pins axi_interconnect_hpm/M00_ACLK] [get_bd_pins axi_interconnect_hpm/M01_ACLK] [get_bd_pins axi_interconnect_hps/ACLK] [get_bd_pins axi_interconnect_hps/S00_ACLK] [get_bd_pins axi_interconnect_hps/M00_ACLK] [get_bd_pins axi_interconnect_hps/S01_ACLK] [get_bd_pins axis_clock_converter_im/m_axis_aclk] [get_bd_pins axis_clock_converter_re/m_axis_aclk]
+  connect_bd_net -net axi_dma_imag_s2mm_introut  [get_bd_pins axi_dma_imag/s2mm_introut] \
+  [get_bd_pins concat_irq/In1]
+  connect_bd_net -net axi_dma_real_s2mm_introut  [get_bd_pins axi_dma_real/s2mm_introut] \
+  [get_bd_pins concat_irq/In0]
+  connect_bd_net -net concat_irq_dout  [get_bd_pins concat_irq/dout] \
+  [get_bd_pins irq]
+  connect_bd_net -net proc_sys_reset_1_peripheral_aresetn  [get_bd_pins m_axis_aresetn] \
+  [get_bd_pins axi_dma_imag/axi_resetn] \
+  [get_bd_pins axi_dma_real/axi_resetn] \
+  [get_bd_pins axi_interconnect_hpm/M00_ARESETN] \
+  [get_bd_pins axi_interconnect_hpm/M01_ARESETN] \
+  [get_bd_pins axi_interconnect_hps/ARESETN] \
+  [get_bd_pins axi_interconnect_hps/S00_ARESETN] \
+  [get_bd_pins axi_interconnect_hps/M00_ARESETN] \
+  [get_bd_pins axi_interconnect_hps/S01_ARESETN] \
+  [get_bd_pins axis_clock_converter_im/m_axis_aresetn] \
+  [get_bd_pins axis_clock_converter_re/m_axis_aresetn]
+  connect_bd_net -net proc_sys_reset_adc0_peripheral_aresetn  [get_bd_pins s_axis_aresetn] \
+  [get_bd_pins packet_generator/aresetn] \
+  [get_bd_pins axi_interconnect_hpm/M02_ARESETN] \
+  [get_bd_pins axis_clock_converter_im/s_axis_aresetn] \
+  [get_bd_pins axis_clock_converter_re/s_axis_aresetn]
+  connect_bd_net -net rfdc_clk_adc0  [get_bd_pins s_axis_aclk] \
+  [get_bd_pins packet_generator/aclk] \
+  [get_bd_pins axi_interconnect_hpm/M02_ACLK] \
+  [get_bd_pins axis_clock_converter_im/s_axis_aclk] \
+  [get_bd_pins axis_clock_converter_re/s_axis_aclk]
+  connect_bd_net -net rst_ps8_0_99M_peripheral_aresetn  [get_bd_pins s_axi_aresetn] \
+  [get_bd_pins axi_interconnect_hpm/ARESETN] \
+  [get_bd_pins axi_interconnect_hpm/S00_ARESETN]
+  connect_bd_net -net zynq_ultra_ps_e_0_pl_clk0  [get_bd_pins s_axi_aclk] \
+  [get_bd_pins axi_interconnect_hpm/ACLK] \
+  [get_bd_pins axi_interconnect_hpm/S00_ACLK]
+  connect_bd_net -net zynq_ultra_ps_e_0_pl_clk1  [get_bd_pins m_axis_aclk] \
+  [get_bd_pins axi_dma_imag/s_axi_lite_aclk] \
+  [get_bd_pins axi_dma_imag/m_axi_s2mm_aclk] \
+  [get_bd_pins axi_dma_real/s_axi_lite_aclk] \
+  [get_bd_pins axi_dma_real/m_axi_s2mm_aclk] \
+  [get_bd_pins axi_interconnect_hpm/M00_ACLK] \
+  [get_bd_pins axi_interconnect_hpm/M01_ACLK] \
+  [get_bd_pins axi_interconnect_hps/ACLK] \
+  [get_bd_pins axi_interconnect_hps/S00_ACLK] \
+  [get_bd_pins axi_interconnect_hps/M00_ACLK] \
+  [get_bd_pins axi_interconnect_hps/S01_ACLK] \
+  [get_bd_pins axis_clock_converter_im/m_axis_aclk] \
+  [get_bd_pins axis_clock_converter_re/m_axis_aclk]
 
   # Restore current instance
   current_bd_instance $oldCurInst
@@ -832,15 +915,52 @@ proc create_hier_cell_channel_10 { parentCell nameHier } {
   connect_bd_intf_net -intf_net packet_generator_0_M_AXIS_RE [get_bd_intf_pins axis_clock_converter_re/S_AXIS] [get_bd_intf_pins packet_generator/M_AXIS_RE]
 
   # Create port connections
-  connect_bd_net -net axi_dma_imag_s2mm_introut [get_bd_pins axi_dma_imag/s2mm_introut] [get_bd_pins concat_irq/In1]
-  connect_bd_net -net axi_dma_real_s2mm_introut [get_bd_pins axi_dma_real/s2mm_introut] [get_bd_pins concat_irq/In0]
-  connect_bd_net -net concat_irq_dout [get_bd_pins concat_irq/dout] [get_bd_pins irq]
-  connect_bd_net -net proc_sys_reset_1_peripheral_aresetn [get_bd_pins m_axis_aresetn] [get_bd_pins axi_dma_imag/axi_resetn] [get_bd_pins axi_dma_real/axi_resetn] [get_bd_pins axi_interconnect_hpm/M00_ARESETN] [get_bd_pins axi_interconnect_hpm/M01_ARESETN] [get_bd_pins axi_interconnect_hps/ARESETN] [get_bd_pins axi_interconnect_hps/S00_ARESETN] [get_bd_pins axi_interconnect_hps/M00_ARESETN] [get_bd_pins axi_interconnect_hps/S01_ARESETN] [get_bd_pins axis_clock_converter_im/m_axis_aresetn] [get_bd_pins axis_clock_converter_re/m_axis_aresetn]
-  connect_bd_net -net proc_sys_reset_adc0_peripheral_aresetn [get_bd_pins s_axis_aresetn] [get_bd_pins packet_generator/aresetn] [get_bd_pins axi_interconnect_hpm/M02_ARESETN] [get_bd_pins axis_clock_converter_im/s_axis_aresetn] [get_bd_pins axis_clock_converter_re/s_axis_aresetn]
-  connect_bd_net -net rfdc_clk_adc0 [get_bd_pins s_axis_aclk] [get_bd_pins packet_generator/aclk] [get_bd_pins axi_interconnect_hpm/M02_ACLK] [get_bd_pins axis_clock_converter_im/s_axis_aclk] [get_bd_pins axis_clock_converter_re/s_axis_aclk]
-  connect_bd_net -net rst_ps8_0_99M_peripheral_aresetn [get_bd_pins s_axi_aresetn] [get_bd_pins axi_interconnect_hpm/ARESETN] [get_bd_pins axi_interconnect_hpm/S00_ARESETN]
-  connect_bd_net -net zynq_ultra_ps_e_0_pl_clk0 [get_bd_pins s_axi_aclk] [get_bd_pins axi_interconnect_hpm/ACLK] [get_bd_pins axi_interconnect_hpm/S00_ACLK]
-  connect_bd_net -net zynq_ultra_ps_e_0_pl_clk1 [get_bd_pins m_axis_aclk] [get_bd_pins axi_dma_imag/s_axi_lite_aclk] [get_bd_pins axi_dma_imag/m_axi_s2mm_aclk] [get_bd_pins axi_dma_real/s_axi_lite_aclk] [get_bd_pins axi_dma_real/m_axi_s2mm_aclk] [get_bd_pins axi_interconnect_hpm/M00_ACLK] [get_bd_pins axi_interconnect_hpm/M01_ACLK] [get_bd_pins axi_interconnect_hps/ACLK] [get_bd_pins axi_interconnect_hps/S00_ACLK] [get_bd_pins axi_interconnect_hps/M00_ACLK] [get_bd_pins axi_interconnect_hps/S01_ACLK] [get_bd_pins axis_clock_converter_im/m_axis_aclk] [get_bd_pins axis_clock_converter_re/m_axis_aclk]
+  connect_bd_net -net axi_dma_imag_s2mm_introut  [get_bd_pins axi_dma_imag/s2mm_introut] \
+  [get_bd_pins concat_irq/In1]
+  connect_bd_net -net axi_dma_real_s2mm_introut  [get_bd_pins axi_dma_real/s2mm_introut] \
+  [get_bd_pins concat_irq/In0]
+  connect_bd_net -net concat_irq_dout  [get_bd_pins concat_irq/dout] \
+  [get_bd_pins irq]
+  connect_bd_net -net proc_sys_reset_1_peripheral_aresetn  [get_bd_pins m_axis_aresetn] \
+  [get_bd_pins axi_dma_imag/axi_resetn] \
+  [get_bd_pins axi_dma_real/axi_resetn] \
+  [get_bd_pins axi_interconnect_hpm/M00_ARESETN] \
+  [get_bd_pins axi_interconnect_hpm/M01_ARESETN] \
+  [get_bd_pins axi_interconnect_hps/ARESETN] \
+  [get_bd_pins axi_interconnect_hps/S00_ARESETN] \
+  [get_bd_pins axi_interconnect_hps/M00_ARESETN] \
+  [get_bd_pins axi_interconnect_hps/S01_ARESETN] \
+  [get_bd_pins axis_clock_converter_im/m_axis_aresetn] \
+  [get_bd_pins axis_clock_converter_re/m_axis_aresetn]
+  connect_bd_net -net proc_sys_reset_adc0_peripheral_aresetn  [get_bd_pins s_axis_aresetn] \
+  [get_bd_pins packet_generator/aresetn] \
+  [get_bd_pins axi_interconnect_hpm/M02_ARESETN] \
+  [get_bd_pins axis_clock_converter_im/s_axis_aresetn] \
+  [get_bd_pins axis_clock_converter_re/s_axis_aresetn]
+  connect_bd_net -net rfdc_clk_adc0  [get_bd_pins s_axis_aclk] \
+  [get_bd_pins packet_generator/aclk] \
+  [get_bd_pins axi_interconnect_hpm/M02_ACLK] \
+  [get_bd_pins axis_clock_converter_im/s_axis_aclk] \
+  [get_bd_pins axis_clock_converter_re/s_axis_aclk]
+  connect_bd_net -net rst_ps8_0_99M_peripheral_aresetn  [get_bd_pins s_axi_aresetn] \
+  [get_bd_pins axi_interconnect_hpm/ARESETN] \
+  [get_bd_pins axi_interconnect_hpm/S00_ARESETN]
+  connect_bd_net -net zynq_ultra_ps_e_0_pl_clk0  [get_bd_pins s_axi_aclk] \
+  [get_bd_pins axi_interconnect_hpm/ACLK] \
+  [get_bd_pins axi_interconnect_hpm/S00_ACLK]
+  connect_bd_net -net zynq_ultra_ps_e_0_pl_clk1  [get_bd_pins m_axis_aclk] \
+  [get_bd_pins axi_dma_imag/s_axi_lite_aclk] \
+  [get_bd_pins axi_dma_imag/m_axi_s2mm_aclk] \
+  [get_bd_pins axi_dma_real/s_axi_lite_aclk] \
+  [get_bd_pins axi_dma_real/m_axi_s2mm_aclk] \
+  [get_bd_pins axi_interconnect_hpm/M00_ACLK] \
+  [get_bd_pins axi_interconnect_hpm/M01_ACLK] \
+  [get_bd_pins axi_interconnect_hps/ACLK] \
+  [get_bd_pins axi_interconnect_hps/S00_ACLK] \
+  [get_bd_pins axi_interconnect_hps/M00_ACLK] \
+  [get_bd_pins axi_interconnect_hps/S01_ACLK] \
+  [get_bd_pins axis_clock_converter_im/m_axis_aclk] \
+  [get_bd_pins axis_clock_converter_re/m_axis_aclk]
 
   # Restore current instance
   current_bd_instance $oldCurInst
@@ -975,15 +1095,52 @@ proc create_hier_cell_channel_00 { parentCell nameHier } {
   connect_bd_intf_net -intf_net packet_generator_0_M_AXIS_RE [get_bd_intf_pins axis_clock_converter_re/S_AXIS] [get_bd_intf_pins packet_generator/M_AXIS_RE]
 
   # Create port connections
-  connect_bd_net -net axi_dma_imag_s2mm_introut [get_bd_pins axi_dma_imag/s2mm_introut] [get_bd_pins concat_irq/In1]
-  connect_bd_net -net axi_dma_real_s2mm_introut [get_bd_pins axi_dma_real/s2mm_introut] [get_bd_pins concat_irq/In0]
-  connect_bd_net -net concat_irq_dout [get_bd_pins concat_irq/dout] [get_bd_pins irq]
-  connect_bd_net -net proc_sys_reset_1_peripheral_aresetn [get_bd_pins m_axis_aresetn] [get_bd_pins axi_dma_imag/axi_resetn] [get_bd_pins axi_dma_real/axi_resetn] [get_bd_pins axi_interconnect_hpm/M00_ARESETN] [get_bd_pins axi_interconnect_hpm/M01_ARESETN] [get_bd_pins axi_interconnect_hps/ARESETN] [get_bd_pins axi_interconnect_hps/S00_ARESETN] [get_bd_pins axi_interconnect_hps/M00_ARESETN] [get_bd_pins axi_interconnect_hps/S01_ARESETN] [get_bd_pins axis_clock_converter_im/m_axis_aresetn] [get_bd_pins axis_clock_converter_re/m_axis_aresetn]
-  connect_bd_net -net proc_sys_reset_adc0_peripheral_aresetn [get_bd_pins s_axis_aresetn] [get_bd_pins packet_generator/aresetn] [get_bd_pins axi_interconnect_hpm/M02_ARESETN] [get_bd_pins axis_clock_converter_im/s_axis_aresetn] [get_bd_pins axis_clock_converter_re/s_axis_aresetn]
-  connect_bd_net -net rfdc_clk_adc0 [get_bd_pins s_axis_aclk] [get_bd_pins packet_generator/aclk] [get_bd_pins axi_interconnect_hpm/M02_ACLK] [get_bd_pins axis_clock_converter_im/s_axis_aclk] [get_bd_pins axis_clock_converter_re/s_axis_aclk]
-  connect_bd_net -net rst_ps8_0_99M_peripheral_aresetn [get_bd_pins s_axi_aresetn] [get_bd_pins axi_interconnect_hpm/ARESETN] [get_bd_pins axi_interconnect_hpm/S00_ARESETN]
-  connect_bd_net -net zynq_ultra_ps_e_0_pl_clk0 [get_bd_pins s_axi_aclk] [get_bd_pins axi_interconnect_hpm/ACLK] [get_bd_pins axi_interconnect_hpm/S00_ACLK]
-  connect_bd_net -net zynq_ultra_ps_e_0_pl_clk1 [get_bd_pins m_axis_aclk] [get_bd_pins axi_dma_imag/s_axi_lite_aclk] [get_bd_pins axi_dma_imag/m_axi_s2mm_aclk] [get_bd_pins axi_dma_real/s_axi_lite_aclk] [get_bd_pins axi_dma_real/m_axi_s2mm_aclk] [get_bd_pins axi_interconnect_hpm/M00_ACLK] [get_bd_pins axi_interconnect_hpm/M01_ACLK] [get_bd_pins axi_interconnect_hps/ACLK] [get_bd_pins axi_interconnect_hps/S00_ACLK] [get_bd_pins axi_interconnect_hps/M00_ACLK] [get_bd_pins axi_interconnect_hps/S01_ACLK] [get_bd_pins axis_clock_converter_im/m_axis_aclk] [get_bd_pins axis_clock_converter_re/m_axis_aclk]
+  connect_bd_net -net axi_dma_imag_s2mm_introut  [get_bd_pins axi_dma_imag/s2mm_introut] \
+  [get_bd_pins concat_irq/In1]
+  connect_bd_net -net axi_dma_real_s2mm_introut  [get_bd_pins axi_dma_real/s2mm_introut] \
+  [get_bd_pins concat_irq/In0]
+  connect_bd_net -net concat_irq_dout  [get_bd_pins concat_irq/dout] \
+  [get_bd_pins irq]
+  connect_bd_net -net proc_sys_reset_1_peripheral_aresetn  [get_bd_pins m_axis_aresetn] \
+  [get_bd_pins axi_dma_imag/axi_resetn] \
+  [get_bd_pins axi_dma_real/axi_resetn] \
+  [get_bd_pins axi_interconnect_hpm/M00_ARESETN] \
+  [get_bd_pins axi_interconnect_hpm/M01_ARESETN] \
+  [get_bd_pins axi_interconnect_hps/ARESETN] \
+  [get_bd_pins axi_interconnect_hps/S00_ARESETN] \
+  [get_bd_pins axi_interconnect_hps/M00_ARESETN] \
+  [get_bd_pins axi_interconnect_hps/S01_ARESETN] \
+  [get_bd_pins axis_clock_converter_im/m_axis_aresetn] \
+  [get_bd_pins axis_clock_converter_re/m_axis_aresetn]
+  connect_bd_net -net proc_sys_reset_adc0_peripheral_aresetn  [get_bd_pins s_axis_aresetn] \
+  [get_bd_pins packet_generator/aresetn] \
+  [get_bd_pins axi_interconnect_hpm/M02_ARESETN] \
+  [get_bd_pins axis_clock_converter_im/s_axis_aresetn] \
+  [get_bd_pins axis_clock_converter_re/s_axis_aresetn]
+  connect_bd_net -net rfdc_clk_adc0  [get_bd_pins s_axis_aclk] \
+  [get_bd_pins packet_generator/aclk] \
+  [get_bd_pins axi_interconnect_hpm/M02_ACLK] \
+  [get_bd_pins axis_clock_converter_im/s_axis_aclk] \
+  [get_bd_pins axis_clock_converter_re/s_axis_aclk]
+  connect_bd_net -net rst_ps8_0_99M_peripheral_aresetn  [get_bd_pins s_axi_aresetn] \
+  [get_bd_pins axi_interconnect_hpm/ARESETN] \
+  [get_bd_pins axi_interconnect_hpm/S00_ARESETN]
+  connect_bd_net -net zynq_ultra_ps_e_0_pl_clk0  [get_bd_pins s_axi_aclk] \
+  [get_bd_pins axi_interconnect_hpm/ACLK] \
+  [get_bd_pins axi_interconnect_hpm/S00_ACLK]
+  connect_bd_net -net zynq_ultra_ps_e_0_pl_clk1  [get_bd_pins m_axis_aclk] \
+  [get_bd_pins axi_dma_imag/s_axi_lite_aclk] \
+  [get_bd_pins axi_dma_imag/m_axi_s2mm_aclk] \
+  [get_bd_pins axi_dma_real/s_axi_lite_aclk] \
+  [get_bd_pins axi_dma_real/m_axi_s2mm_aclk] \
+  [get_bd_pins axi_interconnect_hpm/M00_ACLK] \
+  [get_bd_pins axi_interconnect_hpm/M01_ACLK] \
+  [get_bd_pins axi_interconnect_hps/ACLK] \
+  [get_bd_pins axi_interconnect_hps/S00_ACLK] \
+  [get_bd_pins axi_interconnect_hps/M00_ACLK] \
+  [get_bd_pins axi_interconnect_hps/S01_ACLK] \
+  [get_bd_pins axis_clock_converter_im/m_axis_aclk] \
+  [get_bd_pins axis_clock_converter_re/m_axis_aclk]
 
   # Restore current instance
   current_bd_instance $oldCurInst
@@ -1092,17 +1249,49 @@ proc create_hier_cell_transmitter { parentCell nameHier } {
   connect_bd_intf_net -intf_net axi_interconnect_M03_AXI [get_bd_intf_pins axi_interconnect/M03_AXI] [get_bd_intf_pins channel_30/S_AXI]
 
   # Create port connections
-  connect_bd_net -net aclk_1 [get_bd_pins clk_dac2] [get_bd_pins channel_20/aclk] [get_bd_pins axi_interconnect/M02_ACLK] [get_bd_pins proc_sys_reset_dac2/slowest_sync_clk]
-  connect_bd_net -net aclk_2 [get_bd_pins clk_dac3] [get_bd_pins channel_30/aclk] [get_bd_pins axi_interconnect/M03_ACLK] [get_bd_pins proc_sys_reset_dac3/slowest_sync_clk]
-  connect_bd_net -net aclk_3 [get_bd_pins clk_dac0] [get_bd_pins channel_00/aclk] [get_bd_pins axi_interconnect/M00_ACLK] [get_bd_pins proc_sys_reset_dac0/slowest_sync_clk]
-  connect_bd_net -net aclk_5 [get_bd_pins clk_dac1] [get_bd_pins channel_10/aclk] [get_bd_pins axi_interconnect/M01_ACLK] [get_bd_pins proc_sys_reset_dac1/slowest_sync_clk]
-  connect_bd_net -net aresetn_1 [get_bd_pins proc_sys_reset_dac3/peripheral_aresetn] [get_bd_pins aresetn_dac3] [get_bd_pins channel_30/aresetn] [get_bd_pins axi_interconnect/M03_ARESETN]
-  connect_bd_net -net proc_sys_reset_dac0_peripheral_aresetn [get_bd_pins proc_sys_reset_dac0/peripheral_aresetn] [get_bd_pins aresetn_dac0] [get_bd_pins channel_00/aresetn] [get_bd_pins axi_interconnect/M00_ARESETN]
-  connect_bd_net -net proc_sys_reset_dac1_peripheral_aresetn [get_bd_pins proc_sys_reset_dac1/peripheral_aresetn] [get_bd_pins aresetn_dac1] [get_bd_pins channel_10/aresetn] [get_bd_pins axi_interconnect/M01_ARESETN]
-  connect_bd_net -net proc_sys_reset_dac2_peripheral_aresetn [get_bd_pins proc_sys_reset_dac2/peripheral_aresetn] [get_bd_pins aresetn_dac2] [get_bd_pins channel_20/aresetn] [get_bd_pins axi_interconnect/M02_ARESETN]
-  connect_bd_net -net rst_ps8_0_99M_peripheral_aresetn [get_bd_pins s_axi_aresetn] [get_bd_pins axi_interconnect/ARESETN] [get_bd_pins axi_interconnect/S00_ARESETN]
-  connect_bd_net -net zynq_ultra_ps_e_0_pl_clk0 [get_bd_pins s_axi_aclk] [get_bd_pins axi_interconnect/ACLK] [get_bd_pins axi_interconnect/S00_ACLK]
-  connect_bd_net -net zynq_ultra_ps_e_0_pl_resetn0 [get_bd_pins ext_reset] [get_bd_pins proc_sys_reset_dac0/ext_reset_in] [get_bd_pins proc_sys_reset_dac1/ext_reset_in] [get_bd_pins proc_sys_reset_dac2/ext_reset_in] [get_bd_pins proc_sys_reset_dac3/ext_reset_in]
+  connect_bd_net -net aclk_1  [get_bd_pins clk_dac2] \
+  [get_bd_pins channel_20/aclk] \
+  [get_bd_pins axi_interconnect/M02_ACLK] \
+  [get_bd_pins proc_sys_reset_dac2/slowest_sync_clk]
+  connect_bd_net -net aclk_2  [get_bd_pins clk_dac3] \
+  [get_bd_pins channel_30/aclk] \
+  [get_bd_pins axi_interconnect/M03_ACLK] \
+  [get_bd_pins proc_sys_reset_dac3/slowest_sync_clk]
+  connect_bd_net -net aclk_3  [get_bd_pins clk_dac0] \
+  [get_bd_pins channel_00/aclk] \
+  [get_bd_pins axi_interconnect/M00_ACLK] \
+  [get_bd_pins proc_sys_reset_dac0/slowest_sync_clk]
+  connect_bd_net -net aclk_5  [get_bd_pins clk_dac1] \
+  [get_bd_pins channel_10/aclk] \
+  [get_bd_pins axi_interconnect/M01_ACLK] \
+  [get_bd_pins proc_sys_reset_dac1/slowest_sync_clk]
+  connect_bd_net -net aresetn_1  [get_bd_pins proc_sys_reset_dac3/peripheral_aresetn] \
+  [get_bd_pins aresetn_dac3] \
+  [get_bd_pins channel_30/aresetn] \
+  [get_bd_pins axi_interconnect/M03_ARESETN]
+  connect_bd_net -net proc_sys_reset_dac0_peripheral_aresetn  [get_bd_pins proc_sys_reset_dac0/peripheral_aresetn] \
+  [get_bd_pins aresetn_dac0] \
+  [get_bd_pins channel_00/aresetn] \
+  [get_bd_pins axi_interconnect/M00_ARESETN]
+  connect_bd_net -net proc_sys_reset_dac1_peripheral_aresetn  [get_bd_pins proc_sys_reset_dac1/peripheral_aresetn] \
+  [get_bd_pins aresetn_dac1] \
+  [get_bd_pins channel_10/aresetn] \
+  [get_bd_pins axi_interconnect/M01_ARESETN]
+  connect_bd_net -net proc_sys_reset_dac2_peripheral_aresetn  [get_bd_pins proc_sys_reset_dac2/peripheral_aresetn] \
+  [get_bd_pins aresetn_dac2] \
+  [get_bd_pins channel_20/aresetn] \
+  [get_bd_pins axi_interconnect/M02_ARESETN]
+  connect_bd_net -net rst_ps8_0_99M_peripheral_aresetn  [get_bd_pins s_axi_aresetn] \
+  [get_bd_pins axi_interconnect/ARESETN] \
+  [get_bd_pins axi_interconnect/S00_ARESETN]
+  connect_bd_net -net zynq_ultra_ps_e_0_pl_clk0  [get_bd_pins s_axi_aclk] \
+  [get_bd_pins axi_interconnect/ACLK] \
+  [get_bd_pins axi_interconnect/S00_ACLK]
+  connect_bd_net -net zynq_ultra_ps_e_0_pl_resetn0  [get_bd_pins ext_reset] \
+  [get_bd_pins proc_sys_reset_dac0/ext_reset_in] \
+  [get_bd_pins proc_sys_reset_dac1/ext_reset_in] \
+  [get_bd_pins proc_sys_reset_dac2/ext_reset_in] \
+  [get_bd_pins proc_sys_reset_dac3/ext_reset_in]
 
   # Restore current instance
   current_bd_instance $oldCurInst
@@ -1252,24 +1441,89 @@ proc create_hier_cell_receiver { parentCell nameHier } {
   connect_bd_intf_net -intf_net rfdc_m01_axis [get_bd_intf_pins S_AXIS_ADC_00_IM] [get_bd_intf_pins channel_00/S_AXIS_IM]
 
   # Create port connections
-  connect_bd_net -net channel_10_irq [get_bd_pins channel_10/irq] [get_bd_pins concat_irq/In1]
-  connect_bd_net -net channel_226_irq [get_bd_pins channel_20/irq] [get_bd_pins concat_irq/In2]
-  connect_bd_net -net channel_227_irq [get_bd_pins channel_30/irq] [get_bd_pins concat_irq/In3]
-  connect_bd_net -net concat_irq1_dout [get_bd_pins concat_irq/dout] [get_bd_pins irq]
-  connect_bd_net -net concat_irq_dout [get_bd_pins channel_00/irq] [get_bd_pins concat_irq/In0]
-  connect_bd_net -net proc_sys_reset_1_peripheral_aresetn [get_bd_pins m_axis_aresetn] [get_bd_pins channel_00/m_axis_aresetn] [get_bd_pins channel_10/m_axis_aresetn] [get_bd_pins channel_20/m_axis_aresetn] [get_bd_pins channel_30/m_axis_aresetn] [get_bd_pins axi_interconnect_hps/ARESETN] [get_bd_pins axi_interconnect_hps/S00_ARESETN] [get_bd_pins axi_interconnect_hps/M00_ARESETN] [get_bd_pins axi_interconnect_hps/S01_ARESETN] [get_bd_pins axi_interconnect_hps/S02_ARESETN] [get_bd_pins axi_interconnect_hps/S03_ARESETN]
-  connect_bd_net -net proc_sys_reset_adc0_peripheral_aresetn [get_bd_pins proc_sys_reset_adc0/peripheral_aresetn] [get_bd_pins aresetn_adc0] [get_bd_pins channel_00/s_axis_aresetn]
-  connect_bd_net -net proc_sys_reset_adc2_peripheral_aresetn [get_bd_pins proc_sys_reset_adc1/peripheral_aresetn] [get_bd_pins aresetn_adc1] [get_bd_pins channel_10/s_axis_aresetn]
-  connect_bd_net -net proc_sys_reset_adc2_peripheral_aresetn1 [get_bd_pins proc_sys_reset_adc2/peripheral_aresetn] [get_bd_pins aresetn_adc2] [get_bd_pins channel_20/s_axis_aresetn]
-  connect_bd_net -net proc_sys_reset_adc3_peripheral_aresetn [get_bd_pins proc_sys_reset_adc3/peripheral_aresetn] [get_bd_pins aresetn_adc3] [get_bd_pins channel_30/s_axis_aresetn]
-  connect_bd_net -net rfdc_clk_adc0 [get_bd_pins clk_adc0] [get_bd_pins channel_00/s_axis_aclk] [get_bd_pins proc_sys_reset_adc0/slowest_sync_clk]
-  connect_bd_net -net rfdc_clk_adc2 [get_bd_pins clk_adc1] [get_bd_pins channel_10/s_axis_aclk] [get_bd_pins proc_sys_reset_adc1/slowest_sync_clk]
-  connect_bd_net -net rst_ps8_0_99M_peripheral_aresetn [get_bd_pins s_axi_aresetn] [get_bd_pins channel_00/s_axi_aresetn] [get_bd_pins channel_10/s_axi_aresetn] [get_bd_pins channel_20/s_axi_aresetn] [get_bd_pins channel_30/s_axi_aresetn] [get_bd_pins axi_interconnect_hpm/ARESETN] [get_bd_pins axi_interconnect_hpm/S00_ARESETN] [get_bd_pins axi_interconnect_hpm/M00_ARESETN] [get_bd_pins axi_interconnect_hpm/M01_ARESETN] [get_bd_pins axi_interconnect_hpm/M02_ARESETN] [get_bd_pins axi_interconnect_hpm/M03_ARESETN]
-  connect_bd_net -net s_axis_aclk_1 [get_bd_pins clk_adc2] [get_bd_pins channel_20/s_axis_aclk] [get_bd_pins proc_sys_reset_adc2/slowest_sync_clk]
-  connect_bd_net -net s_axis_aclk_3 [get_bd_pins clk_adc3] [get_bd_pins channel_30/s_axis_aclk] [get_bd_pins proc_sys_reset_adc3/slowest_sync_clk]
-  connect_bd_net -net zynq_ultra_ps_e_0_pl_clk0 [get_bd_pins s_axi_aclk] [get_bd_pins channel_00/s_axi_aclk] [get_bd_pins channel_10/s_axi_aclk] [get_bd_pins channel_20/s_axi_aclk] [get_bd_pins channel_30/s_axi_aclk] [get_bd_pins axi_interconnect_hpm/ACLK] [get_bd_pins axi_interconnect_hpm/S00_ACLK] [get_bd_pins axi_interconnect_hpm/M00_ACLK] [get_bd_pins axi_interconnect_hpm/M01_ACLK] [get_bd_pins axi_interconnect_hpm/M02_ACLK] [get_bd_pins axi_interconnect_hpm/M03_ACLK]
-  connect_bd_net -net zynq_ultra_ps_e_0_pl_clk1 [get_bd_pins m_axis_aclk] [get_bd_pins channel_00/m_axis_aclk] [get_bd_pins channel_10/m_axis_aclk] [get_bd_pins channel_20/m_axis_aclk] [get_bd_pins channel_30/m_axis_aclk] [get_bd_pins axi_interconnect_hps/ACLK] [get_bd_pins axi_interconnect_hps/S00_ACLK] [get_bd_pins axi_interconnect_hps/M00_ACLK] [get_bd_pins axi_interconnect_hps/S01_ACLK] [get_bd_pins axi_interconnect_hps/S02_ACLK] [get_bd_pins axi_interconnect_hps/S03_ACLK]
-  connect_bd_net -net zynq_ultra_ps_e_0_pl_resetn0 [get_bd_pins ext_reset] [get_bd_pins proc_sys_reset_adc0/ext_reset_in] [get_bd_pins proc_sys_reset_adc1/ext_reset_in] [get_bd_pins proc_sys_reset_adc2/ext_reset_in] [get_bd_pins proc_sys_reset_adc3/ext_reset_in]
+  connect_bd_net -net channel_10_irq  [get_bd_pins channel_10/irq] \
+  [get_bd_pins concat_irq/In1]
+  connect_bd_net -net channel_226_irq  [get_bd_pins channel_20/irq] \
+  [get_bd_pins concat_irq/In2]
+  connect_bd_net -net channel_227_irq  [get_bd_pins channel_30/irq] \
+  [get_bd_pins concat_irq/In3]
+  connect_bd_net -net concat_irq1_dout  [get_bd_pins concat_irq/dout] \
+  [get_bd_pins irq]
+  connect_bd_net -net concat_irq_dout  [get_bd_pins channel_00/irq] \
+  [get_bd_pins concat_irq/In0]
+  connect_bd_net -net proc_sys_reset_1_peripheral_aresetn  [get_bd_pins m_axis_aresetn] \
+  [get_bd_pins channel_00/m_axis_aresetn] \
+  [get_bd_pins channel_10/m_axis_aresetn] \
+  [get_bd_pins channel_20/m_axis_aresetn] \
+  [get_bd_pins channel_30/m_axis_aresetn] \
+  [get_bd_pins axi_interconnect_hps/ARESETN] \
+  [get_bd_pins axi_interconnect_hps/S00_ARESETN] \
+  [get_bd_pins axi_interconnect_hps/M00_ARESETN] \
+  [get_bd_pins axi_interconnect_hps/S01_ARESETN] \
+  [get_bd_pins axi_interconnect_hps/S02_ARESETN] \
+  [get_bd_pins axi_interconnect_hps/S03_ARESETN]
+  connect_bd_net -net proc_sys_reset_adc0_peripheral_aresetn  [get_bd_pins proc_sys_reset_adc0/peripheral_aresetn] \
+  [get_bd_pins aresetn_adc0] \
+  [get_bd_pins channel_00/s_axis_aresetn]
+  connect_bd_net -net proc_sys_reset_adc2_peripheral_aresetn  [get_bd_pins proc_sys_reset_adc1/peripheral_aresetn] \
+  [get_bd_pins aresetn_adc1] \
+  [get_bd_pins channel_10/s_axis_aresetn]
+  connect_bd_net -net proc_sys_reset_adc2_peripheral_aresetn1  [get_bd_pins proc_sys_reset_adc2/peripheral_aresetn] \
+  [get_bd_pins aresetn_adc2] \
+  [get_bd_pins channel_20/s_axis_aresetn]
+  connect_bd_net -net proc_sys_reset_adc3_peripheral_aresetn  [get_bd_pins proc_sys_reset_adc3/peripheral_aresetn] \
+  [get_bd_pins aresetn_adc3] \
+  [get_bd_pins channel_30/s_axis_aresetn]
+  connect_bd_net -net rfdc_clk_adc0  [get_bd_pins clk_adc0] \
+  [get_bd_pins channel_00/s_axis_aclk] \
+  [get_bd_pins proc_sys_reset_adc0/slowest_sync_clk]
+  connect_bd_net -net rfdc_clk_adc2  [get_bd_pins clk_adc1] \
+  [get_bd_pins channel_10/s_axis_aclk] \
+  [get_bd_pins proc_sys_reset_adc1/slowest_sync_clk]
+  connect_bd_net -net rst_ps8_0_99M_peripheral_aresetn  [get_bd_pins s_axi_aresetn] \
+  [get_bd_pins channel_00/s_axi_aresetn] \
+  [get_bd_pins channel_10/s_axi_aresetn] \
+  [get_bd_pins channel_20/s_axi_aresetn] \
+  [get_bd_pins channel_30/s_axi_aresetn] \
+  [get_bd_pins axi_interconnect_hpm/ARESETN] \
+  [get_bd_pins axi_interconnect_hpm/S00_ARESETN] \
+  [get_bd_pins axi_interconnect_hpm/M00_ARESETN] \
+  [get_bd_pins axi_interconnect_hpm/M01_ARESETN] \
+  [get_bd_pins axi_interconnect_hpm/M02_ARESETN] \
+  [get_bd_pins axi_interconnect_hpm/M03_ARESETN]
+  connect_bd_net -net s_axis_aclk_1  [get_bd_pins clk_adc2] \
+  [get_bd_pins channel_20/s_axis_aclk] \
+  [get_bd_pins proc_sys_reset_adc2/slowest_sync_clk]
+  connect_bd_net -net s_axis_aclk_3  [get_bd_pins clk_adc3] \
+  [get_bd_pins channel_30/s_axis_aclk] \
+  [get_bd_pins proc_sys_reset_adc3/slowest_sync_clk]
+  connect_bd_net -net zynq_ultra_ps_e_0_pl_clk0  [get_bd_pins s_axi_aclk] \
+  [get_bd_pins channel_00/s_axi_aclk] \
+  [get_bd_pins channel_10/s_axi_aclk] \
+  [get_bd_pins channel_20/s_axi_aclk] \
+  [get_bd_pins channel_30/s_axi_aclk] \
+  [get_bd_pins axi_interconnect_hpm/ACLK] \
+  [get_bd_pins axi_interconnect_hpm/S00_ACLK] \
+  [get_bd_pins axi_interconnect_hpm/M00_ACLK] \
+  [get_bd_pins axi_interconnect_hpm/M01_ACLK] \
+  [get_bd_pins axi_interconnect_hpm/M02_ACLK] \
+  [get_bd_pins axi_interconnect_hpm/M03_ACLK]
+  connect_bd_net -net zynq_ultra_ps_e_0_pl_clk1  [get_bd_pins m_axis_aclk] \
+  [get_bd_pins channel_00/m_axis_aclk] \
+  [get_bd_pins channel_10/m_axis_aclk] \
+  [get_bd_pins channel_20/m_axis_aclk] \
+  [get_bd_pins channel_30/m_axis_aclk] \
+  [get_bd_pins axi_interconnect_hps/ACLK] \
+  [get_bd_pins axi_interconnect_hps/S00_ACLK] \
+  [get_bd_pins axi_interconnect_hps/M00_ACLK] \
+  [get_bd_pins axi_interconnect_hps/S01_ACLK] \
+  [get_bd_pins axi_interconnect_hps/S02_ACLK] \
+  [get_bd_pins axi_interconnect_hps/S03_ACLK]
+  connect_bd_net -net zynq_ultra_ps_e_0_pl_resetn0  [get_bd_pins ext_reset] \
+  [get_bd_pins proc_sys_reset_adc0/ext_reset_in] \
+  [get_bd_pins proc_sys_reset_adc1/ext_reset_in] \
+  [get_bd_pins proc_sys_reset_adc2/ext_reset_in] \
+  [get_bd_pins proc_sys_reset_adc3/ext_reset_in]
 
   # Restore current instance
   current_bd_instance $oldCurInst
@@ -1504,30 +1758,79 @@ proc create_hier_cell_radio { parentCell nameHier } {
   connect_bd_intf_net -intf_net vin0_01_1 [get_bd_intf_pins vin0_01] [get_bd_intf_pins rfdc/vin0_01]
 
   # Create port connections
-  connect_bd_net -net clk_adc2_1 [get_bd_pins rfdc/clk_adc2] [get_bd_pins receiver/clk_adc2] [get_bd_pins rfdc/m2_axis_aclk]
-  connect_bd_net -net clk_adc3_1 [get_bd_pins rfdc/clk_adc3] [get_bd_pins receiver/clk_adc3] [get_bd_pins rfdc/m3_axis_aclk]
-  connect_bd_net -net proc_sys_reset_1_peripheral_aresetn [get_bd_pins m_axi_aresetn] [get_bd_pins receiver/m_axis_aresetn]
-  connect_bd_net -net receiver_aresetn_adc0 [get_bd_pins receiver/aresetn_adc0] [get_bd_pins rfdc/m0_axis_aresetn]
-  connect_bd_net -net receiver_aresetn_adc2 [get_bd_pins receiver/aresetn_adc1] [get_bd_pins rfdc/m1_axis_aresetn]
-  connect_bd_net -net receiver_aresetn_adc3 [get_bd_pins receiver/aresetn_adc2] [get_bd_pins rfdc/m2_axis_aresetn]
-  connect_bd_net -net receiver_aresetn_adc4 [get_bd_pins receiver/aresetn_adc3] [get_bd_pins rfdc/m3_axis_aresetn]
-  connect_bd_net -net receiver_irq [get_bd_pins receiver/irq] [get_bd_pins xlconcat_0/In1]
-  connect_bd_net -net rfdc_clk_dac0 [get_bd_pins rfdc/clk_dac0] [get_bd_pins transmitter/clk_dac0] [get_bd_pins rfdc/s0_axis_aclk]
-  connect_bd_net -net rfdc_clk_dac1 [get_bd_pins rfdc/clk_dac1] [get_bd_pins transmitter/clk_dac1] [get_bd_pins rfdc/s1_axis_aclk]
-  connect_bd_net -net rfdc_clk_dac2 [get_bd_pins rfdc/clk_dac2] [get_bd_pins transmitter/clk_dac2] [get_bd_pins rfdc/s2_axis_aclk]
-  connect_bd_net -net rfdc_clk_dac3 [get_bd_pins rfdc/clk_dac3] [get_bd_pins transmitter/clk_dac3] [get_bd_pins rfdc/s3_axis_aclk]
-  connect_bd_net -net rfdc_irq [get_bd_pins rfdc/irq] [get_bd_pins xlconcat_0/In0]
-  connect_bd_net -net rst_ps8_0_99M_peripheral_aresetn [get_bd_pins s_axi_aresetn] [get_bd_pins receiver/s_axi_aresetn] [get_bd_pins transmitter/s_axi_aresetn] [get_bd_pins axi_interconnect_ps/ARESETN] [get_bd_pins axi_interconnect_ps/S00_ARESETN] [get_bd_pins axi_interconnect_ps/M00_ARESETN] [get_bd_pins axi_interconnect_ps/M01_ARESETN] [get_bd_pins axi_interconnect_ps/M02_ARESETN] [get_bd_pins axi_interconnect_ps/M03_ARESETN] [get_bd_pins rfdc/s_axi_aresetn]
-  connect_bd_net -net transmitter_aresetn_dac0 [get_bd_pins transmitter/aresetn_dac0] [get_bd_pins rfdc/s0_axis_aresetn]
-  connect_bd_net -net transmitter_aresetn_dac1 [get_bd_pins transmitter/aresetn_dac1] [get_bd_pins rfdc/s1_axis_aresetn]
-  connect_bd_net -net transmitter_peripheral_aresetn [get_bd_pins transmitter/aresetn_dac2] [get_bd_pins rfdc/s2_axis_aresetn]
-  connect_bd_net -net transmitter_peripheral_aresetn1 [get_bd_pins transmitter/aresetn_dac3] [get_bd_pins rfdc/s3_axis_aresetn]
-  connect_bd_net -net usp_rf_data_converter_0_clk_adc0 [get_bd_pins rfdc/clk_adc0] [get_bd_pins receiver/clk_adc0] [get_bd_pins rfdc/m0_axis_aclk]
-  connect_bd_net -net usp_rf_data_converter_0_clk_adc1 [get_bd_pins rfdc/clk_adc1] [get_bd_pins receiver/clk_adc1] [get_bd_pins rfdc/m1_axis_aclk]
-  connect_bd_net -net xlconcat_0_dout [get_bd_pins xlconcat_0/dout] [get_bd_pins dout]
-  connect_bd_net -net zynq_ultra_ps_e_0_pl_clk0 [get_bd_pins s_axi_aclk] [get_bd_pins receiver/s_axi_aclk] [get_bd_pins transmitter/s_axi_aclk] [get_bd_pins axi_interconnect_ps/ACLK] [get_bd_pins axi_interconnect_ps/S00_ACLK] [get_bd_pins axi_interconnect_ps/M00_ACLK] [get_bd_pins axi_interconnect_ps/M01_ACLK] [get_bd_pins axi_interconnect_ps/M02_ACLK] [get_bd_pins axi_interconnect_ps/M03_ACLK] [get_bd_pins rfdc/s_axi_aclk]
-  connect_bd_net -net zynq_ultra_ps_e_0_pl_clk1 [get_bd_pins m_axi_aclk] [get_bd_pins receiver/m_axis_aclk]
-  connect_bd_net -net zynq_ultra_ps_e_0_pl_resetn0 [get_bd_pins ext_reset] [get_bd_pins receiver/ext_reset] [get_bd_pins transmitter/ext_reset]
+  connect_bd_net -net clk_adc2_1  [get_bd_pins rfdc/clk_adc2] \
+  [get_bd_pins receiver/clk_adc2] \
+  [get_bd_pins rfdc/m2_axis_aclk]
+  connect_bd_net -net clk_adc3_1  [get_bd_pins rfdc/clk_adc3] \
+  [get_bd_pins receiver/clk_adc3] \
+  [get_bd_pins rfdc/m3_axis_aclk]
+  connect_bd_net -net proc_sys_reset_1_peripheral_aresetn  [get_bd_pins m_axi_aresetn] \
+  [get_bd_pins receiver/m_axis_aresetn]
+  connect_bd_net -net receiver_aresetn_adc0  [get_bd_pins receiver/aresetn_adc0] \
+  [get_bd_pins rfdc/m0_axis_aresetn]
+  connect_bd_net -net receiver_aresetn_adc2  [get_bd_pins receiver/aresetn_adc1] \
+  [get_bd_pins rfdc/m1_axis_aresetn]
+  connect_bd_net -net receiver_aresetn_adc3  [get_bd_pins receiver/aresetn_adc2] \
+  [get_bd_pins rfdc/m2_axis_aresetn]
+  connect_bd_net -net receiver_aresetn_adc4  [get_bd_pins receiver/aresetn_adc3] \
+  [get_bd_pins rfdc/m3_axis_aresetn]
+  connect_bd_net -net receiver_irq  [get_bd_pins receiver/irq] \
+  [get_bd_pins xlconcat_0/In1]
+  connect_bd_net -net rfdc_clk_dac0  [get_bd_pins rfdc/clk_dac0] \
+  [get_bd_pins transmitter/clk_dac0] \
+  [get_bd_pins rfdc/s0_axis_aclk]
+  connect_bd_net -net rfdc_clk_dac1  [get_bd_pins rfdc/clk_dac1] \
+  [get_bd_pins transmitter/clk_dac1] \
+  [get_bd_pins rfdc/s1_axis_aclk]
+  connect_bd_net -net rfdc_clk_dac2  [get_bd_pins rfdc/clk_dac2] \
+  [get_bd_pins transmitter/clk_dac2] \
+  [get_bd_pins rfdc/s2_axis_aclk]
+  connect_bd_net -net rfdc_clk_dac3  [get_bd_pins rfdc/clk_dac3] \
+  [get_bd_pins transmitter/clk_dac3] \
+  [get_bd_pins rfdc/s3_axis_aclk]
+  connect_bd_net -net rfdc_irq  [get_bd_pins rfdc/irq] \
+  [get_bd_pins xlconcat_0/In0]
+  connect_bd_net -net rst_ps8_0_99M_peripheral_aresetn  [get_bd_pins s_axi_aresetn] \
+  [get_bd_pins receiver/s_axi_aresetn] \
+  [get_bd_pins transmitter/s_axi_aresetn] \
+  [get_bd_pins axi_interconnect_ps/ARESETN] \
+  [get_bd_pins axi_interconnect_ps/S00_ARESETN] \
+  [get_bd_pins axi_interconnect_ps/M00_ARESETN] \
+  [get_bd_pins axi_interconnect_ps/M01_ARESETN] \
+  [get_bd_pins axi_interconnect_ps/M02_ARESETN] \
+  [get_bd_pins axi_interconnect_ps/M03_ARESETN] \
+  [get_bd_pins rfdc/s_axi_aresetn]
+  connect_bd_net -net transmitter_aresetn_dac0  [get_bd_pins transmitter/aresetn_dac0] \
+  [get_bd_pins rfdc/s0_axis_aresetn]
+  connect_bd_net -net transmitter_aresetn_dac1  [get_bd_pins transmitter/aresetn_dac1] \
+  [get_bd_pins rfdc/s1_axis_aresetn]
+  connect_bd_net -net transmitter_peripheral_aresetn  [get_bd_pins transmitter/aresetn_dac2] \
+  [get_bd_pins rfdc/s2_axis_aresetn]
+  connect_bd_net -net transmitter_peripheral_aresetn1  [get_bd_pins transmitter/aresetn_dac3] \
+  [get_bd_pins rfdc/s3_axis_aresetn]
+  connect_bd_net -net usp_rf_data_converter_0_clk_adc0  [get_bd_pins rfdc/clk_adc0] \
+  [get_bd_pins receiver/clk_adc0] \
+  [get_bd_pins rfdc/m0_axis_aclk]
+  connect_bd_net -net usp_rf_data_converter_0_clk_adc1  [get_bd_pins rfdc/clk_adc1] \
+  [get_bd_pins receiver/clk_adc1] \
+  [get_bd_pins rfdc/m1_axis_aclk]
+  connect_bd_net -net xlconcat_0_dout  [get_bd_pins xlconcat_0/dout] \
+  [get_bd_pins dout]
+  connect_bd_net -net zynq_ultra_ps_e_0_pl_clk0  [get_bd_pins s_axi_aclk] \
+  [get_bd_pins receiver/s_axi_aclk] \
+  [get_bd_pins transmitter/s_axi_aclk] \
+  [get_bd_pins axi_interconnect_ps/ACLK] \
+  [get_bd_pins axi_interconnect_ps/S00_ACLK] \
+  [get_bd_pins axi_interconnect_ps/M00_ACLK] \
+  [get_bd_pins axi_interconnect_ps/M01_ACLK] \
+  [get_bd_pins axi_interconnect_ps/M02_ACLK] \
+  [get_bd_pins axi_interconnect_ps/M03_ACLK] \
+  [get_bd_pins rfdc/s_axi_aclk]
+  connect_bd_net -net zynq_ultra_ps_e_0_pl_clk1  [get_bd_pins m_axi_aclk] \
+  [get_bd_pins receiver/m_axis_aclk]
+  connect_bd_net -net zynq_ultra_ps_e_0_pl_resetn0  [get_bd_pins ext_reset] \
+  [get_bd_pins receiver/ext_reset] \
+  [get_bd_pins transmitter/ext_reset]
 
   # Restore current instance
   current_bd_instance $oldCurInst
@@ -1687,21 +1990,54 @@ proc create_hier_cell_OffloadEngine { parentCell nameHier } {
   connect_bd_intf_net -intf_net xxv_ethernet_1_axis_rx_0 [get_bd_intf_pins rx_fifo/S_AXIS] [get_bd_intf_pins xxv_ethernet_0/axis_rx_0]
 
   # Create port connections
-  connect_bd_net -net S00_ACLK_1 [get_bd_pins ACLK] [get_bd_pins axi_dma_0/s_axi_lite_aclk] [get_bd_pins axi_interconnect_cmac/ACLK] [get_bd_pins axi_interconnect_cmac/S00_ACLK] [get_bd_pins axi_interconnect_cmac/M00_ACLK] [get_bd_pins axi_interconnect_cmac/M01_ACLK] [get_bd_pins xxv_ethernet_0/dclk] [get_bd_pins xxv_ethernet_0/s_axi_aclk_0]
-  connect_bd_net -net aresetn_1 [get_bd_pins aresetn] [get_bd_pins axi_dma_0/axi_resetn] [get_bd_pins axi_interconnect_cmac/ARESETN] [get_bd_pins axi_interconnect_cmac/S00_ARESETN] [get_bd_pins axi_interconnect_cmac/M00_ARESETN] [get_bd_pins axi_interconnect_cmac/M01_ARESETN] [get_bd_pins xxv_ethernet_0/s_axi_aresetn_0]
-  connect_bd_net -net axi_dma_0_mm2s_introut [get_bd_pins axi_dma_0/mm2s_introut] [get_bd_pins irq_concat/In0]
-  connect_bd_net -net axi_dma_0_mm2s_prmry_reset_out_n [get_bd_pins axi_dma_0/mm2s_prmry_reset_out_n] [get_bd_pins tx_fifo/s_axis_aresetn]
-  connect_bd_net -net axi_dma_0_s2mm_introut [get_bd_pins axi_dma_0/s2mm_introut] [get_bd_pins irq_concat/In1]
-  connect_bd_net -net axi_dma_0_s2mm_prmry_reset_out_n [get_bd_pins axi_dma_0/s2mm_prmry_reset_out_n] [get_bd_pins xpm_cdc_gen_0/src_rst]
-  connect_bd_net -net m_axi_mm2s_aclk_0_1 [get_bd_pins OffloadTXC] [get_bd_pins axi_dma_0/m_axi_mm2s_aclk] [get_bd_pins tx_fifo/s_axis_aclk]
-  connect_bd_net -net m_axi_s2mm_aclk_0_1 [get_bd_pins OffloadRXC] [get_bd_pins axi_dma_0/m_axi_s2mm_aclk] [get_bd_pins rx_fifo/m_axis_aclk]
-  connect_bd_net -net sys_reset_1 [get_bd_pins sys_reset] [get_bd_pins xxv_ethernet_0/sys_reset]
-  connect_bd_net -net xlconcat_0_dout [get_bd_pins irq_concat/dout] [get_bd_pins OffloadIRQ]
-  connect_bd_net -net xlconstant1_dout [get_bd_pins xlconstant1/dout] [get_bd_pins xxv_ethernet_0/txoutclksel_in_0] [get_bd_pins xxv_ethernet_0/rxoutclksel_in_0]
-  connect_bd_net -net xlconstant_dout [get_bd_pins xlconstant/dout] [get_bd_pins xxv_ethernet_0/rx_reset_0] [get_bd_pins xxv_ethernet_0/tx_reset_0] [get_bd_pins xxv_ethernet_0/qpllreset_in_0]
-  connect_bd_net -net xpm_cdc_gen_0_dest_rst_out [get_bd_pins xpm_cdc_gen_0/dest_rst_out] [get_bd_pins rx_fifo/s_axis_aresetn]
-  connect_bd_net -net xxv_ethernet_1_rx_clk_out_0 [get_bd_pins xxv_ethernet_0/rx_clk_out_0] [get_bd_pins rx_fifo/s_axis_aclk] [get_bd_pins xpm_cdc_gen_0/dest_clk] [get_bd_pins xxv_ethernet_0/rx_core_clk_0]
-  connect_bd_net -net xxv_ethernet_1_tx_clk_out_0 [get_bd_pins xxv_ethernet_0/tx_clk_out_0] [get_bd_pins tx_fifo/m_axis_aclk]
+  connect_bd_net -net S00_ACLK_1  [get_bd_pins ACLK] \
+  [get_bd_pins axi_dma_0/s_axi_lite_aclk] \
+  [get_bd_pins axi_interconnect_cmac/ACLK] \
+  [get_bd_pins axi_interconnect_cmac/S00_ACLK] \
+  [get_bd_pins axi_interconnect_cmac/M00_ACLK] \
+  [get_bd_pins axi_interconnect_cmac/M01_ACLK] \
+  [get_bd_pins xxv_ethernet_0/dclk] \
+  [get_bd_pins xxv_ethernet_0/s_axi_aclk_0]
+  connect_bd_net -net aresetn_1  [get_bd_pins aresetn] \
+  [get_bd_pins axi_dma_0/axi_resetn] \
+  [get_bd_pins axi_interconnect_cmac/ARESETN] \
+  [get_bd_pins axi_interconnect_cmac/S00_ARESETN] \
+  [get_bd_pins axi_interconnect_cmac/M00_ARESETN] \
+  [get_bd_pins axi_interconnect_cmac/M01_ARESETN] \
+  [get_bd_pins xxv_ethernet_0/s_axi_aresetn_0]
+  connect_bd_net -net axi_dma_0_mm2s_introut  [get_bd_pins axi_dma_0/mm2s_introut] \
+  [get_bd_pins irq_concat/In0]
+  connect_bd_net -net axi_dma_0_mm2s_prmry_reset_out_n  [get_bd_pins axi_dma_0/mm2s_prmry_reset_out_n] \
+  [get_bd_pins tx_fifo/s_axis_aresetn]
+  connect_bd_net -net axi_dma_0_s2mm_introut  [get_bd_pins axi_dma_0/s2mm_introut] \
+  [get_bd_pins irq_concat/In1]
+  connect_bd_net -net axi_dma_0_s2mm_prmry_reset_out_n  [get_bd_pins axi_dma_0/s2mm_prmry_reset_out_n] \
+  [get_bd_pins xpm_cdc_gen_0/src_rst]
+  connect_bd_net -net m_axi_mm2s_aclk_0_1  [get_bd_pins OffloadTXC] \
+  [get_bd_pins axi_dma_0/m_axi_mm2s_aclk] \
+  [get_bd_pins tx_fifo/s_axis_aclk]
+  connect_bd_net -net m_axi_s2mm_aclk_0_1  [get_bd_pins OffloadRXC] \
+  [get_bd_pins axi_dma_0/m_axi_s2mm_aclk] \
+  [get_bd_pins rx_fifo/m_axis_aclk]
+  connect_bd_net -net sys_reset_1  [get_bd_pins sys_reset] \
+  [get_bd_pins xxv_ethernet_0/sys_reset]
+  connect_bd_net -net xlconcat_0_dout  [get_bd_pins irq_concat/dout] \
+  [get_bd_pins OffloadIRQ]
+  connect_bd_net -net xlconstant1_dout  [get_bd_pins xlconstant1/dout] \
+  [get_bd_pins xxv_ethernet_0/txoutclksel_in_0] \
+  [get_bd_pins xxv_ethernet_0/rxoutclksel_in_0]
+  connect_bd_net -net xlconstant_dout  [get_bd_pins xlconstant/dout] \
+  [get_bd_pins xxv_ethernet_0/rx_reset_0] \
+  [get_bd_pins xxv_ethernet_0/tx_reset_0] \
+  [get_bd_pins xxv_ethernet_0/qpllreset_in_0]
+  connect_bd_net -net xpm_cdc_gen_0_dest_rst_out  [get_bd_pins xpm_cdc_gen_0/dest_rst_out] \
+  [get_bd_pins rx_fifo/s_axis_aresetn]
+  connect_bd_net -net xxv_ethernet_1_rx_clk_out_0  [get_bd_pins xxv_ethernet_0/rx_clk_out_0] \
+  [get_bd_pins rx_fifo/s_axis_aclk] \
+  [get_bd_pins xpm_cdc_gen_0/dest_clk] \
+  [get_bd_pins xxv_ethernet_0/rx_core_clk_0]
+  connect_bd_net -net xxv_ethernet_1_tx_clk_out_0  [get_bd_pins xxv_ethernet_0/tx_clk_out_0] \
+  [get_bd_pins tx_fifo/m_axis_aclk]
 
   # Restore current instance
   current_bd_instance $oldCurInst
@@ -1808,15 +2144,27 @@ proc create_hier_cell_DSPmemory { parentCell nameHier } {
   connect_bd_intf_net -intf_net default_sysclk_c0_300mhz_1 [get_bd_intf_pins default_sysclk_c0_300mhz] [get_bd_intf_pins util_ds_buf_0/CLK_IN_D]
 
   # Create port connections
-  connect_bd_net -net DSPddr4_c0_ddr4_ui_clk_sync_rst [get_bd_pins DSPddr4/c0_ddr4_ui_clk_sync_rst] [get_bd_pins ddr4_0_sys_reset/ext_reset_in]
-  connect_bd_net -net DSPddr4_c0_init_calib_complete [get_bd_pins DSPddr4/c0_init_calib_complete] [get_bd_pins xlconcat_1/In0]
-  connect_bd_net -net clk_buf_0_clk_bufg [get_bd_pins util_ds_buf_1/BUFG_O] [get_bd_pins DSPddr4/c0_sys_clk_i] [get_bd_pins xpm_cdc_gen_1/dest_clk]
-  connect_bd_net -net ddr4_0_c0_ddr4_ui_clk [get_bd_pins DSPddr4/c0_ddr4_ui_clk] [get_bd_pins c0_ddr4_ui_clk] [get_bd_pins ddr4_0_sys_reset/slowest_sync_clk]
-  connect_bd_net -net ddr4_0_sys_reset_peripheral_aresetn [get_bd_pins ddr4_0_sys_reset/peripheral_aresetn] [get_bd_pins peripheral_aresetn] [get_bd_pins DSPddr4/c0_ddr4_aresetn]
-  connect_bd_net -net proc_sys_reset_0_bus_struct_reset [get_bd_pins src_rst] [get_bd_pins xpm_cdc_gen_1/src_rst]
-  connect_bd_net -net util_ds_buf_0_IBUF_OUT [get_bd_pins util_ds_buf_0/IBUF_OUT] [get_bd_pins util_ds_buf_1/BUFG_I]
-  connect_bd_net -net xlconcat_1_dout [get_bd_pins xlconcat_1/dout] [get_bd_pins dout]
-  connect_bd_net -net xpm_cdc_gen_1_dest_rst_out [get_bd_pins xpm_cdc_gen_1/dest_rst_out] [get_bd_pins DSPddr4/sys_rst]
+  connect_bd_net -net DSPddr4_c0_ddr4_ui_clk_sync_rst  [get_bd_pins DSPddr4/c0_ddr4_ui_clk_sync_rst] \
+  [get_bd_pins ddr4_0_sys_reset/ext_reset_in]
+  connect_bd_net -net DSPddr4_c0_init_calib_complete  [get_bd_pins DSPddr4/c0_init_calib_complete] \
+  [get_bd_pins xlconcat_1/In0]
+  connect_bd_net -net clk_buf_0_clk_bufg  [get_bd_pins util_ds_buf_1/BUFG_O] \
+  [get_bd_pins DSPddr4/c0_sys_clk_i] \
+  [get_bd_pins xpm_cdc_gen_1/dest_clk]
+  connect_bd_net -net ddr4_0_c0_ddr4_ui_clk  [get_bd_pins DSPddr4/c0_ddr4_ui_clk] \
+  [get_bd_pins c0_ddr4_ui_clk] \
+  [get_bd_pins ddr4_0_sys_reset/slowest_sync_clk]
+  connect_bd_net -net ddr4_0_sys_reset_peripheral_aresetn  [get_bd_pins ddr4_0_sys_reset/peripheral_aresetn] \
+  [get_bd_pins peripheral_aresetn] \
+  [get_bd_pins DSPddr4/c0_ddr4_aresetn]
+  connect_bd_net -net proc_sys_reset_0_bus_struct_reset  [get_bd_pins src_rst] \
+  [get_bd_pins xpm_cdc_gen_1/src_rst]
+  connect_bd_net -net util_ds_buf_0_IBUF_OUT  [get_bd_pins util_ds_buf_0/IBUF_OUT] \
+  [get_bd_pins util_ds_buf_1/BUFG_I]
+  connect_bd_net -net xlconcat_1_dout  [get_bd_pins xlconcat_1/dout] \
+  [get_bd_pins dout]
+  connect_bd_net -net xpm_cdc_gen_1_dest_rst_out  [get_bd_pins xpm_cdc_gen_1/dest_rst_out] \
+  [get_bd_pins DSPddr4/sys_rst]
 
   # Restore current instance
   current_bd_instance $oldCurInst
@@ -2518,9 +2866,9 @@ SPI Flash#Quad SPI Flash#GPIO0 MIO#I2C 0#I2C 0#I2C 1#I2C 1#UART 0#UART 0#GPIO0 M
     CONFIG.PSU__CRL_APB__PL1_REF_CTRL__ACT_FREQMHZ {300.000000} \
     CONFIG.PSU__CRL_APB__PL1_REF_CTRL__FREQMHZ {300} \
     CONFIG.PSU__CRL_APB__PL1_REF_CTRL__SRCSEL {IOPLL} \
-    CONFIG.PSU__CRL_APB__PL2_REF_CTRL__ACT_FREQMHZ {333.333313} \
-    CONFIG.PSU__CRL_APB__PL2_REF_CTRL__FREQMHZ {333.333333333333333333333} \
-    CONFIG.PSU__CRL_APB__PL2_REF_CTRL__SRCSEL {RPLL} \
+    CONFIG.PSU__CRL_APB__PL2_REF_CTRL__ACT_FREQMHZ {300.000000} \
+    CONFIG.PSU__CRL_APB__PL2_REF_CTRL__FREQMHZ {300} \
+    CONFIG.PSU__CRL_APB__PL2_REF_CTRL__SRCSEL {IOPLL} \
     CONFIG.PSU__CRL_APB__PL3_REF_CTRL__ACT_FREQMHZ {100} \
     CONFIG.PSU__CRL_APB__QSPI_REF_CTRL__ACT_FREQMHZ {125.000000} \
     CONFIG.PSU__CRL_APB__QSPI_REF_CTRL__FREQMHZ {125} \
@@ -3094,28 +3442,98 @@ Port;FD4A0000;FD4AFFFF;0|FPD;DPDMA;FD4C0000;FD4CFFFF;0|FPD;DDR_XMPU5_CFG;FD05000
   connect_bd_intf_net -intf_net zynq_ultra_ps_e_0_M_AXI_HPM0_FPD [get_bd_intf_pins DSPinterconnect/S01_AXI] [get_bd_intf_pins zynq_ultra_ps_e_0/M_AXI_HPM0_FPD]
 
   # Create port connections
-  connect_bd_net -net OffloadEngine_OffloadIRQ [get_bd_pins OffloadEngine/OffloadIRQ] [get_bd_pins xlconcat_0/In1]
-  connect_bd_net -net axi_intc_0_irq [get_bd_pins axi_intc_0/irq] [get_bd_pins xlconcat_0/In0]
-  connect_bd_net -net btns_gpio_ip2intc_irpt [get_bd_pins btns_gpio/ip2intc_irpt] [get_bd_pins xlconcat_0/In3]
-  connect_bd_net -net clk_wiz_0_clk_out1 [get_bd_pins clk_wiz_310MHz/clk_out1] [get_bd_pins radio/m_axi_aclk] [get_bd_pins DSPinterconnect/S00_ACLK] [get_bd_pins DSPinterconnect/M01_ACLK] [get_bd_pins proc_sys_reset_2/slowest_sync_clk] [get_bd_pins zynq_ultra_ps_e_0/saxihp2_fpd_aclk]
-  connect_bd_net -net ddr4_0_c0_ddr4_ui_clk [get_bd_pins DSPmemory/c0_ddr4_ui_clk] [get_bd_pins DSPinterconnect/M00_ACLK]
-  connect_bd_net -net m_axi_aresetn_1 [get_bd_pins proc_sys_reset_2/peripheral_aresetn] [get_bd_pins radio/m_axi_aresetn] [get_bd_pins DSPinterconnect/S00_ARESETN] [get_bd_pins DSPinterconnect/M01_ARESETN]
-  connect_bd_net -net primary_reset [get_bd_pins zynq_ultra_ps_e_0/pl_clk0] [get_bd_pins OffloadEngine/ACLK] [get_bd_pins radio/s_axi_aclk] [get_bd_pins axi_hpm0_lpd/ACLK] [get_bd_pins axi_hpm0_lpd/S00_ACLK] [get_bd_pins axi_hpm0_lpd/M00_ACLK] [get_bd_pins axi_hpm0_lpd/M01_ACLK] [get_bd_pins axi_hpm0_lpd/M02_ACLK] [get_bd_pins axi_hpm0_lpd/M03_ACLK] [get_bd_pins axi_hpm0_lpd/M04_ACLK] [get_bd_pins axi_hpm0_lpd/M05_ACLK] [get_bd_pins axi_intc_0/s_axi_aclk] [get_bd_pins btns_gpio/s_axi_aclk] [get_bd_pins leds_gpio/s_axi_aclk] [get_bd_pins proc_sys_reset_0/slowest_sync_clk] [get_bd_pins sws_gpio/s_axi_aclk] [get_bd_pins system_management_wiz_0/s_axi_aclk] [get_bd_pins zynq_ultra_ps_e_0/maxihpm0_lpd_aclk]
-  connect_bd_net -net proc_sys_reset_0_bus_struct_reset [get_bd_pins proc_sys_reset_0/bus_struct_reset] [get_bd_pins DSPmemory/src_rst]
-  connect_bd_net -net proc_sys_reset_0_peripheral_aresetn [get_bd_pins DSPmemory/peripheral_aresetn] [get_bd_pins DSPinterconnect/M00_ARESETN]
-  connect_bd_net -net proc_sys_reset_0_peripheral_reset [get_bd_pins proc_sys_reset_0/peripheral_reset] [get_bd_pins OffloadEngine/sys_reset]
-  connect_bd_net -net proc_sys_reset_1_interconnect_aresetn [get_bd_pins proc_sys_reset_0/interconnect_aresetn] [get_bd_pins axi_hpm0_lpd/ARESETN]
-  connect_bd_net -net proc_sys_reset_1_peripheral_aresetn [get_bd_pins proc_sys_reset_1/peripheral_aresetn] [get_bd_pins clk_wiz_310MHz/resetn]
-  connect_bd_net -net radio_dout [get_bd_pins radio/dout] [get_bd_pins axi_intc_0/intr]
-  connect_bd_net -net rst_ps8_0_99M_peripheral_aresetn [get_bd_pins proc_sys_reset_0/peripheral_aresetn] [get_bd_pins OffloadEngine/aresetn] [get_bd_pins radio/s_axi_aresetn] [get_bd_pins axi_hpm0_lpd/S00_ARESETN] [get_bd_pins axi_hpm0_lpd/M00_ARESETN] [get_bd_pins axi_hpm0_lpd/M01_ARESETN] [get_bd_pins axi_hpm0_lpd/M02_ARESETN] [get_bd_pins axi_hpm0_lpd/M03_ARESETN] [get_bd_pins axi_hpm0_lpd/M04_ARESETN] [get_bd_pins axi_hpm0_lpd/M05_ARESETN] [get_bd_pins axi_intc_0/s_axi_aresetn] [get_bd_pins btns_gpio/s_axi_aresetn] [get_bd_pins leds_gpio/s_axi_aresetn] [get_bd_pins sws_gpio/s_axi_aresetn] [get_bd_pins system_management_wiz_0/s_axi_aresetn]
-  connect_bd_net -net sws_gpio_ip2intc_irpt [get_bd_pins sws_gpio/ip2intc_irpt] [get_bd_pins xlconcat_0/In4]
-  connect_bd_net -net system_management_wiz_0_ip2intc_irpt [get_bd_pins system_management_wiz_0/ip2intc_irpt] [get_bd_pins xlconcat_0/In2]
-  connect_bd_net -net xlconcat_0_dout [get_bd_pins xlconcat_0/dout] [get_bd_pins zynq_ultra_ps_e_0/pl_ps_irq0]
-  connect_bd_net -net xlconcat_1_dout [get_bd_pins DSPmemory/dout] [get_bd_pins zynq_ultra_ps_e_0/emio_gpio_i]
-  connect_bd_net -net xpm_cdc_gen_0_dest_rst_out [get_bd_pins xpm_cdc_gen_0/dest_rst_out] [get_bd_pins DSPinterconnect/ARESETN] [get_bd_pins DSPinterconnect/S01_ARESETN]
-  connect_bd_net -net zynq_ultra_ps_e_0_pl_clk1 [get_bd_pins zynq_ultra_ps_e_0/pl_clk1] [get_bd_pins clk_wiz_310MHz/clk_in1] [get_bd_pins proc_sys_reset_1/slowest_sync_clk]
-  connect_bd_net -net zynq_ultra_ps_e_0_pl_clk2 [get_bd_pins zynq_ultra_ps_e_0/pl_clk2] [get_bd_pins OffloadEngine/OffloadRXC] [get_bd_pins OffloadEngine/OffloadTXC] [get_bd_pins DSPinterconnect/ACLK] [get_bd_pins DSPinterconnect/S01_ACLK] [get_bd_pins xpm_cdc_gen_0/dest_clk] [get_bd_pins zynq_ultra_ps_e_0/maxihpm0_fpd_aclk] [get_bd_pins zynq_ultra_ps_e_0/saxihp0_fpd_aclk] [get_bd_pins zynq_ultra_ps_e_0/saxihp1_fpd_aclk]
-  connect_bd_net -net zynq_ultra_ps_e_0_pl_resetn0 [get_bd_pins zynq_ultra_ps_e_0/pl_resetn0] [get_bd_pins radio/ext_reset] [get_bd_pins proc_sys_reset_0/ext_reset_in] [get_bd_pins proc_sys_reset_1/ext_reset_in] [get_bd_pins proc_sys_reset_2/ext_reset_in] [get_bd_pins xpm_cdc_gen_0/src_rst]
+  connect_bd_net -net OffloadEngine_OffloadIRQ  [get_bd_pins OffloadEngine/OffloadIRQ] \
+  [get_bd_pins xlconcat_0/In1]
+  connect_bd_net -net axi_intc_0_irq  [get_bd_pins axi_intc_0/irq] \
+  [get_bd_pins zynq_ultra_ps_e_0/pl_ps_irq0]
+  connect_bd_net -net btns_gpio_ip2intc_irpt  [get_bd_pins btns_gpio/ip2intc_irpt] \
+  [get_bd_pins xlconcat_0/In3]
+  connect_bd_net -net clk_wiz_0_clk_out1  [get_bd_pins clk_wiz_310MHz/clk_out1] \
+  [get_bd_pins radio/m_axi_aclk] \
+  [get_bd_pins DSPinterconnect/S00_ACLK] \
+  [get_bd_pins DSPinterconnect/M01_ACLK] \
+  [get_bd_pins proc_sys_reset_2/slowest_sync_clk] \
+  [get_bd_pins zynq_ultra_ps_e_0/saxihp2_fpd_aclk]
+  connect_bd_net -net ddr4_0_c0_ddr4_ui_clk  [get_bd_pins DSPmemory/c0_ddr4_ui_clk] \
+  [get_bd_pins DSPinterconnect/M00_ACLK]
+  connect_bd_net -net m_axi_aresetn_1  [get_bd_pins proc_sys_reset_2/peripheral_aresetn] \
+  [get_bd_pins radio/m_axi_aresetn] \
+  [get_bd_pins DSPinterconnect/S00_ARESETN] \
+  [get_bd_pins DSPinterconnect/M01_ARESETN]
+  connect_bd_net -net primary_reset  [get_bd_pins zynq_ultra_ps_e_0/pl_clk0] \
+  [get_bd_pins OffloadEngine/ACLK] \
+  [get_bd_pins radio/s_axi_aclk] \
+  [get_bd_pins axi_hpm0_lpd/ACLK] \
+  [get_bd_pins axi_hpm0_lpd/S00_ACLK] \
+  [get_bd_pins axi_hpm0_lpd/M00_ACLK] \
+  [get_bd_pins axi_hpm0_lpd/M01_ACLK] \
+  [get_bd_pins axi_hpm0_lpd/M02_ACLK] \
+  [get_bd_pins axi_hpm0_lpd/M03_ACLK] \
+  [get_bd_pins axi_hpm0_lpd/M04_ACLK] \
+  [get_bd_pins axi_hpm0_lpd/M05_ACLK] \
+  [get_bd_pins axi_intc_0/s_axi_aclk] \
+  [get_bd_pins btns_gpio/s_axi_aclk] \
+  [get_bd_pins leds_gpio/s_axi_aclk] \
+  [get_bd_pins proc_sys_reset_0/slowest_sync_clk] \
+  [get_bd_pins sws_gpio/s_axi_aclk] \
+  [get_bd_pins system_management_wiz_0/s_axi_aclk] \
+  [get_bd_pins zynq_ultra_ps_e_0/maxihpm0_lpd_aclk]
+  connect_bd_net -net proc_sys_reset_0_bus_struct_reset  [get_bd_pins proc_sys_reset_0/bus_struct_reset] \
+  [get_bd_pins DSPmemory/src_rst]
+  connect_bd_net -net proc_sys_reset_0_peripheral_aresetn  [get_bd_pins DSPmemory/peripheral_aresetn] \
+  [get_bd_pins DSPinterconnect/M00_ARESETN]
+  connect_bd_net -net proc_sys_reset_0_peripheral_reset  [get_bd_pins proc_sys_reset_0/peripheral_reset] \
+  [get_bd_pins OffloadEngine/sys_reset]
+  connect_bd_net -net proc_sys_reset_1_interconnect_aresetn  [get_bd_pins proc_sys_reset_0/interconnect_aresetn] \
+  [get_bd_pins axi_hpm0_lpd/ARESETN]
+  connect_bd_net -net proc_sys_reset_1_peripheral_aresetn  [get_bd_pins proc_sys_reset_1/peripheral_aresetn] \
+  [get_bd_pins clk_wiz_310MHz/resetn]
+  connect_bd_net -net radio_dout  [get_bd_pins radio/dout] \
+  [get_bd_pins xlconcat_0/In0]
+  connect_bd_net -net rst_ps8_0_99M_peripheral_aresetn  [get_bd_pins proc_sys_reset_0/peripheral_aresetn] \
+  [get_bd_pins OffloadEngine/aresetn] \
+  [get_bd_pins radio/s_axi_aresetn] \
+  [get_bd_pins axi_hpm0_lpd/S00_ARESETN] \
+  [get_bd_pins axi_hpm0_lpd/M00_ARESETN] \
+  [get_bd_pins axi_hpm0_lpd/M01_ARESETN] \
+  [get_bd_pins axi_hpm0_lpd/M02_ARESETN] \
+  [get_bd_pins axi_hpm0_lpd/M03_ARESETN] \
+  [get_bd_pins axi_hpm0_lpd/M04_ARESETN] \
+  [get_bd_pins axi_hpm0_lpd/M05_ARESETN] \
+  [get_bd_pins axi_intc_0/s_axi_aresetn] \
+  [get_bd_pins btns_gpio/s_axi_aresetn] \
+  [get_bd_pins leds_gpio/s_axi_aresetn] \
+  [get_bd_pins sws_gpio/s_axi_aresetn] \
+  [get_bd_pins system_management_wiz_0/s_axi_aresetn]
+  connect_bd_net -net sws_gpio_ip2intc_irpt  [get_bd_pins sws_gpio/ip2intc_irpt] \
+  [get_bd_pins xlconcat_0/In4]
+  connect_bd_net -net system_management_wiz_0_ip2intc_irpt  [get_bd_pins system_management_wiz_0/ip2intc_irpt] \
+  [get_bd_pins xlconcat_0/In2]
+  connect_bd_net -net xlconcat_0_dout  [get_bd_pins xlconcat_0/dout] \
+  [get_bd_pins axi_intc_0/intr]
+  connect_bd_net -net xlconcat_1_dout  [get_bd_pins DSPmemory/dout] \
+  [get_bd_pins zynq_ultra_ps_e_0/emio_gpio_i]
+  connect_bd_net -net xpm_cdc_gen_0_dest_rst_out  [get_bd_pins xpm_cdc_gen_0/dest_rst_out] \
+  [get_bd_pins DSPinterconnect/ARESETN] \
+  [get_bd_pins DSPinterconnect/S01_ARESETN]
+  connect_bd_net -net zynq_ultra_ps_e_0_pl_clk1  [get_bd_pins zynq_ultra_ps_e_0/pl_clk1] \
+  [get_bd_pins clk_wiz_310MHz/clk_in1] \
+  [get_bd_pins proc_sys_reset_1/slowest_sync_clk]
+  connect_bd_net -net zynq_ultra_ps_e_0_pl_clk2  [get_bd_pins zynq_ultra_ps_e_0/pl_clk2] \
+  [get_bd_pins OffloadEngine/OffloadRXC] \
+  [get_bd_pins OffloadEngine/OffloadTXC] \
+  [get_bd_pins DSPinterconnect/ACLK] \
+  [get_bd_pins DSPinterconnect/S01_ACLK] \
+  [get_bd_pins xpm_cdc_gen_0/dest_clk] \
+  [get_bd_pins zynq_ultra_ps_e_0/maxihpm0_fpd_aclk] \
+  [get_bd_pins zynq_ultra_ps_e_0/saxihp0_fpd_aclk] \
+  [get_bd_pins zynq_ultra_ps_e_0/saxihp1_fpd_aclk]
+  connect_bd_net -net zynq_ultra_ps_e_0_pl_resetn0  [get_bd_pins zynq_ultra_ps_e_0/pl_resetn0] \
+  [get_bd_pins radio/ext_reset] \
+  [get_bd_pins proc_sys_reset_0/ext_reset_in] \
+  [get_bd_pins proc_sys_reset_1/ext_reset_in] \
+  [get_bd_pins proc_sys_reset_2/ext_reset_in] \
+  [get_bd_pins xpm_cdc_gen_0/src_rst]
 
   # Create address segments
   assign_bd_address -offset 0x000400000000 -range 0x000100000000 -target_address_space [get_bd_addr_spaces zynq_ultra_ps_e_0/Data] [get_bd_addr_segs DSPmemory/DSPddr4/C0_DDR4_MEMORY_MAP/C0_DDR4_ADDRESS_BLOCK] -force
@@ -3203,7 +3621,7 @@ Port;FD4A0000;FD4AFFFF;0|FPD;DPDMA;FD4C0000;FD4CFFFF;0|FPD;DDR_XMPU5_CFG;FD05000
   current_bd_instance $oldCurInst
 
   # Create PFM attributes
-  set_property PFM_NAME "xilinx.com:xd:base:1.0" [get_files [current_bd_design].bd]
+  set_property PFM_NAME {xilinx.com:xd:base:1.0} [get_files [current_bd_design].bd]
   set_property PFM.IRQ {In2 {  } In3 {  } In4 {  } In5 {  } In6 {  } In7 {  } } [get_bd_cells /xlconcat_0]
   set_property PFM.CLOCK {  pl_clk0 {id "0" is_default "true"  proc_sys_reset "proc_sys_reset_0" status "fixed"}  } [get_bd_cells /zynq_ultra_ps_e_0]
 
