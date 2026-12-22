@@ -73,7 +73,6 @@ class Transmitter(DefaultHierarchy):
         set the mixer frequency to 1000 as default. The fc must be because
         the first nyquist zone is set for the RF-DAC block.
         """        
-        dac_tile.DynamicPLLConfig(1, 491.52, 4915.2)
         dac_block.NyquistZone = 1
         dac_block.MixerSettings = {
             'CoarseMixFreq':  xrfdc.COARSE_MIX_BYPASS,
@@ -158,7 +157,6 @@ class Receiver(DefaultHierarchy):
         set the mixer frequency to 1024. Negative fc because first nyquist
         zone is set for RF-ADC.
         """     
-        adc_tile.DynamicPLLConfig(1, 491.52, 4915.2)
         adc_block.NyquistZone = 1
         adc_block.MixerSettings = {
             'CoarseMixFreq':  xrfdc.COARSE_MIX_BYPASS,
